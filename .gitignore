@@ -24,3 +24,7 @@
 /dialogue.tab
 /dialogue.txt
 /strings.json
+
+build-web/
+progressive_download.txt/
+log.txt/
