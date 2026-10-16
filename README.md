@@ -16,8 +16,8 @@ O jogo fala sobre a passagem do tempo, a responsabilidade pelas escolhas, a impo
 | Integrante | Função | O que faz |
 |---|---|---|
 | **Kenzo Hara** | Game design e roteiro | Cria a história, os diálogos, as escolhas e as regras do jogo. Define como cada cena deve acontecer. |
-| **Yuri Machado** | Programação (interface e sistemas) | Cuida da parte visual do jogo: menu, tela de diálogo, escolhas, opções e configurações. Também faz o funcionamento do dinheiro, da hora, dos dias restantes e do teste psicológico. |
-| **Anthony Borges** | Programação (roteiro) | Transforma o roteiro do Kenzo em cenas jogáveis. Cuida da sequência dos diálogos, dos capítulos e das escolhas da história. |
+| **Anthony Borges** | Programação (interface e sistemas) | Cuida da parte visual do jogo: menu, tela de diálogo, escolhas, opções e configurações. |
+| **Yuri Machado** | Programação (roteiro) | Transforma o roteiro do Kenzo em cenas jogáveis. Cuida da sequência dos diálogos, dos capítulos e das escolhas da história. Também faz o funcionamento do dinheiro, da hora, dos dias restantes e do teste psicológico. |
 
 **Imagens, músicas e vídeos:** quem importar o arquivo para o projeto é responsável por registrar a origem dele na seção de créditos.
 
@@ -32,7 +32,7 @@ O jogo fala sobre a passagem do tempo, a responsabilidade pelas escolhas, a impo
 
 **Roteiro e game design:** Kenzo Hara
 
-**Programação:** Yuri Machado e Anthony Borges
+**Programação:** Anthony Borges e Yuri Machado 
 
 **Músicas:**
 - Menu: *Do You Remember (slowed)*, trilha de OMORI
