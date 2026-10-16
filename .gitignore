@@ -1,30 +1,45 @@
-# Directories that Ren'Py changes files in.
+# Pastas que o Ren'Py altera durante a execução
 /game/saves
 /game/cache
 
-# Compiled script files. These are important for saving, and so should
-# be preserved by developer and build systems after the game has been released.
+# Arquivos compilados (gerados automaticamente; evitam conflito de merge)
 /game/**/*.rpyc
 /game/**/*.rpymc
 
-# Files Ren'Py can generate.
+# Arquivos gerados pelo Ren'Py
 /game/**/*.bak
 /game/**/*.new
 /game/**/*.old
 
-# Error, log, and output files.
+# Logs e saídas de erro
 /errors.txt
 /files.txt
 /image_cache.txt
 /log.txt
 /save_dump.txt
 /traceback.txt
+progressive_download.txt
 
-# Launcher-generated files.
+# Arquivos gerados pelo launcher
 /dialogue.tab
 /dialogue.txt
 /strings.json
 
+# Builds
+build/
 build-web/
-progressive_download.txt/
-log.txt/
+dists/
+
+# Python / cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
