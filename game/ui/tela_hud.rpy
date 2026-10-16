@@ -1,0 +1,1 @@
+# painel de dinheiro (¥) e hora no canto inferior direito

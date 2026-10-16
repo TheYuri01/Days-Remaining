@@ -1,0 +1,1 @@
+#menu principal (Novo Jogo, Continuar, Personagem, Opções, Sair)

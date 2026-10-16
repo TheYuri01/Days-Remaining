@@ -1,4 +1,7 @@
-﻿#Criação das variáveis
+﻿#Tudo daqui será separado de acordo com a arquitetura já estabelecida
+#Ponto de entrada (label start)
+
+#Criação das variáveis
 
 #Personagens
 define k = Character("Kusunoki", color="#6a8caf")

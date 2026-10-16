@@ -1,0 +1,1 @@
+#perguntas do teste com Sim / Não / Nenhum dos dois

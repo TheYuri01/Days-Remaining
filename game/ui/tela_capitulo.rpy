@@ -1,0 +1,1 @@
+#tela preta com "Capítulo X" e "Dias Restantes"

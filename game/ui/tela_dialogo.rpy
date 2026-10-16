@@ -1,0 +1,1 @@
+#caixa de diálogo com nome do personagem

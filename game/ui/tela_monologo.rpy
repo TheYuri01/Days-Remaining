@@ -1,0 +1,1 @@
+#pensamentos do Kusunoki (modo NVL)

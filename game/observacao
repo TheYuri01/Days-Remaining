@@ -1,0 +1,11 @@
+script.rpy: Ponto de entrada do jogo (label start)
+
+options.rpy: Configurações gerais: nome do jogo, versão, opções de build. Será reduzido pois já temos a pasta /config, ele pode ficar só com nome, versão e build.
+
+gui.rpy: Define as cores, fontes e tamanhos usados pelas telas padrão do Ren’Py. Só será utilizado como base para fazer as UI. 
+
+screens.rpy: Telas padrão (menu, diálogo, escolhas). Só será utilizado como base para fazer as UI. 
+
+pasta /gui: Imagens usadas pelas telas padrão (botões, caixas, ícone da janela). Só será utilizado como base para fazer as UI.
+
+Resumindo, após estarem prontas as interfaces, serão removidos os arquivos 'gui.rpy', 'screens.rpy' e a pasta 'gui'.

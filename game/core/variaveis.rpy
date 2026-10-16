@@ -1,0 +1,1 @@
+#dinheiro, hora, dias_restantes, flags de escolha

@@ -1,0 +1,1 @@
+#título, versão Beta 1.0.0, resolução 1920x1080

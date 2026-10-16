@@ -1,0 +1,1 @@
+#funções para somar e gastar ¥

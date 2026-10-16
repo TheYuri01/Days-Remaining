@@ -1,0 +1,1 @@
+#define k (Kusunoki), m (Miyagi), a (Akihiko), h (Himeno)

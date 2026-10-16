@@ -1,0 +1,1 @@
+#lê o JSON e identifica o trigger de maior peso

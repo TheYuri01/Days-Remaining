@@ -1,0 +1,1 @@
+#rollback desligado, autosave, bloqueio de saves no New Game

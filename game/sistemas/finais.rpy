@@ -1,0 +1,1 @@
+#condições que definem qual dos 3 finais aparece

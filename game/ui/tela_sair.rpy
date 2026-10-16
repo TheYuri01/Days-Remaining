@@ -1,0 +1,1 @@
+#confirmação "SIM" / "NÃO"

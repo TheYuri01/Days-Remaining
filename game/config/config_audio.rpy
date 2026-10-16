@@ -1,0 +1,1 @@
+#canais de música e efeitos, volume padrão
