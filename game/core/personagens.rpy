@@ -1,5 +1,9 @@
-#por exemplo k (Kusunoki), m (Miyagi), a (Akihiko), h (Himeno)
-
 define p = Character("Professora")
-define aluna = Character("Aluna")
+define al = Character("Aluna")
 define aluno = Character("Aluno")
+define gar = Character("Garota")
+define k = Character("Kusunoki")
+define ve = Character("Velho da livraria")
+define ag = Character("Atendente da loja de jogos")
+define ae = Character("Atendente da empresa")
+define pensa = Character("Kusunoki", kind=nvl)
