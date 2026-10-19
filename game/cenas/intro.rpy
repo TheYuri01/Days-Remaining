@@ -1,16 +1,10 @@
 # Introdução do jogo: da aula até a avaliação da expectativa de vida.
 
-image bg livraria = "images/bg/livraria.png"
-image bg ceu_bonito = "images/bg/ceu_bonito.png"
-image bg entardecer = "images/bg/entardecer.png"
-image bg rua_vazia = "images/bg/rua_vazia.png"
-image bg noite_estrelada = "images/bg/noite_estrelada.png"
-
 label intro:
 
     # 1. AULA
 
-    play music "audio/music/menu.mp3" fadein 2.0
+    play music "audio/music/menu.mp3" fade 2.0
 
     play sound "audio/sfx/amb_sala_aula.mp3" loop
 
@@ -20,7 +14,7 @@ label intro:
 
     p "Se a vida humana tivesse um valor monetário, quanto valeria?"
 
-    play music "audio/music/where_we_used_to_play.mp3" fadein 2.0
+    play music "audio/music/where_we_used_to_play.mp3" fade 2.0
 
     "Uma aluna levanta a mão e responde que um assalariado ganha cerca de 100 a 300 milhões de ienes ao longo da vida."
 
@@ -54,7 +48,7 @@ label intro:
 
     # 2. PRESENTE
 
-    play music "audio/music/snow_valley.mp3" fadein 2.0
+    play music "audio/music/snow_valley.mp3" fade 2.0
 
     scene black with fade
 
