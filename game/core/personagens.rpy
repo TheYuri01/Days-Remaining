@@ -1,9 +1,10 @@
+# Personagens do jogo. A sigla é o que aparece antes da fala no código.
+
 define p = Character("Professora")
-define al = Character("Aluna")
 define aluno = Character("Aluno")
 define gar = Character("Garota")
 define k = Character("Kusunoki")
+define m = Character("Miyagi")
 define ve = Character("Velho da livraria")
-define ag = Character("Atendente da loja de jogos")
 define ae = Character("Atendente da empresa")
 define pensa = Character("Kusunoki", kind=nvl)
