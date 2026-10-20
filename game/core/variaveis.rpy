@@ -1,15 +1,14 @@
 #dinheiro, hora, dias_restantes, flags de escolha
-
 #HUD
-default dias_restantes = 11051
+default hora_atual = "06:40"
+default dias_restantes = "11.051"
 default dinheiro = 0
 #Escolhas
-default escolha_ligacao = None
-default reacao_futuro = None
+default escolha_ligacao = None #certa ou errada
+default reacao_futuro = None #silencio, pergunta, resignado
+
 #Teste
-default pontos_intro = 0
-default pontos_extro = 0
-default teste_indice = 0
-default teste_numero = 0
-default teste_texto = ""
+default teste_sim = 0
+default teste_nao = 0
+default teste_nenhum = 0
 default perfil_teste = None

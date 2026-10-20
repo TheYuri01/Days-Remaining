@@ -2,7 +2,8 @@
 #definir todas as variáveis de background aqui: image bg ...
 
 label cap1_kusunoki:
-    $ set_hora("18:40")
+
+    $ set_hora("PM 06:40")
     scene black with fade
 
     "Kusunoki leva essa frase em consideração. Em profunda consideração."
@@ -50,7 +51,7 @@ label cap1_noite:
 
     $ ganhar(300000)
     $ set_dias("90")
-    $ set_hora("18:40")
+    $ set_hora("PM 06:40")
 
     "No começo da noite, Kusunoki sai do prédio com o dinheiro em mãos, dentro de um envelope."
 
@@ -58,7 +59,7 @@ label cap1_noite:
 
     #Mercado
     scene bg mercado with fade
-    $ set_hora("19:20")
+    $ set_hora("PM 07:20")
 
     "Kusunoki vai até um mercado."
 
@@ -76,11 +77,11 @@ label cap1_noite:
 label cap1_miyagi:
     
     scene bg apartamento with fade
-    $ set_hora("9:11") 
+    $ set_hora("AM 09:11") 
 
     "No dia seguinte, Kusunoki acorda com a pior ressaca de sua vida, ao ouvir alguém batendo na porta."
 
-    play music "audio/music/by_your_side.mp3" fade 2.0
+    play music "audio/music/by_your_side.mp3" fadein 2.0
 
     "Era a jovem que o atendeu ontem."
 
@@ -115,7 +116,7 @@ label cap1_miyagi:
 
 label cap1_teste:
 
-    $ set_hora("9:40")
+    $ set_hora("AM 09:40")
 
     m "Talvez, para entender melhor como você pensa, você deva responder dez perguntas sobre si mesmo."
 
@@ -141,7 +142,7 @@ label cap1_teste:
 
 label cap1_lista:
 
-    $ set_hora("11:00")
+    $ set_hora("AM 11:00")
 
     "O silêncio completo volta a pairar sobre o apartamento."
 
@@ -198,7 +199,7 @@ label cap1_lista:
 
     k "Minha memória já está estragada há muito tempo…"
 
-    k "E talvez você esteja dizendo isso para tentar me proteger. Mais talvez eu não quisesse ouvir isso de você."
+    k "E talvez você esteja dizendo isso para tentar me proteger. Mas talvez eu não quisesse ouvir isso de você."
 
     k "Talvez eu quisesse ouvir isso diretamente da boca da Himeno."
 
@@ -224,7 +225,7 @@ label cap1_lista:
 label cap1_ligacao:
 
     scene bg rua_vazia with fade
-    $ set_hora("20:31")
+    $ set_hora("PM 08:31")
 
     "Kusunoki sai do apartamento e desce até a entrada do prédio."
 
@@ -281,10 +282,10 @@ label cap1_ligacao:
 
 label cap1_jantar:
 
-    play music "audio/music/see_you_tomorrow.mp3" fade 2.0
+    play music "audio/music/see_you_tomorrow.mp3" fadein 2.0
 
     scene bg apartamento with fade
-    $ set_hora("21:40")
+    $ set_hora("PM 09:40")
 
     "Eles voltam ao apartamento. Kusunoki prepara algo para ambos comerem e, enquanto come, se afoga em sake barato."
 
@@ -312,7 +313,7 @@ label cap1_jantar:
 
     m "O que um homem que não realizou nada em 30 anos poderá fazer em meros três meses?"
 
-    k "I… não vou saber se não tentar."
+    k "Eu… não vou saber se não tentar."
 
     m "Três meses são muito pouco para mudar algo significativo. No entanto, também é muito tempo para não fazer nada."
 
@@ -345,7 +346,6 @@ label cap1_futuro:
 
     stop music
     stop sound
-    stop ambiente
 
     "Miyagi começa a contar o futuro que Kusunoki perdeu."
 
@@ -414,7 +414,7 @@ label cap1_futuro:
 label cap1_fogos:
 
     scene bg noite_estrelada with fade
-    $ set_hora("23:10")
+    $ set_hora("PM 11:10")
 
     $ renpy.movie_cutscene("movies/fogos_artificio.mp4")
 
@@ -443,10 +443,10 @@ label cap1_fogos:
 
 label cap1_capsula:
 
-    play music "audio/music/lost_library.mp3" fade 2.0
+    play music "audio/music/lost_library.mp3" fadein 2.0
 
     scene bg apartamento with fade
-    $ set_hora("14:00")
+    $ set_hora("PM 02:00")
 
     "Em outro dia, Kusunoki decide escrever uma carta para alguém."
 
@@ -477,9 +477,9 @@ label cap1_capsula:
     stop music fadeout 2.0
 
     scene bg escola with fade
-    $ set_hora("21:0")
+    $ set_hora("PM 09:00")
 
-    play ambiente "audio/sfx/amb_noite_capsula.mp3" fade 2.0
+    play ambiente "audio/sfx/amb_noite_capsula.mp3" fadein 2.0
 
     "Na noite do mesmo dia, os dois vão até a escola."
 
@@ -508,9 +508,9 @@ label cap1_capsula:
 
 label cap1_metro:
 
-    scene bg rua_vazia_ with fade
+    scene bg rua_vazia with fade
 
-    play ambiente "audio/sfx/amb_noite_cidade.mp3" fade 2.0
+    play ambiente "audio/sfx/amb_noite_cidade.mp3" fadein 2.0
 
     "Depois de uma caminhada em silêncio entre os dois, Miyagi diz calmamente."
 
@@ -541,7 +541,7 @@ label cap1_metro:
     pause 3.0
 
     scene bg metro with fade
-    $ set_hora("22:00")
+    $ set_hora("PM 10:00")
 
     stop ambiente fadeout 1.5
 
