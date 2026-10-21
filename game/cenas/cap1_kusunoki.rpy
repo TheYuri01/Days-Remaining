@@ -1,6 +1,6 @@
-# Capítulo 1 - Kusunoki (Dias restantes: 11.051 -> 90)
-#definir todas as variáveis de background aqui: image bg ...
+# Capítulo 1 - Kusunoki (Dias restantes: 11.051 → 90)
 
+# 1. MEMÓRIAS
 label cap1_kusunoki:
 
     $ set_hora("PM 06:40")
@@ -8,9 +8,9 @@ label cap1_kusunoki:
 
     "Kusunoki leva essa frase em consideração. Em profunda consideração."
 
-    "Quando era criança, ele era o melhor aluno da sala, com as maiores notas, quase sem esforço."
+    "Quando era criança, ele era o melhor aluno da sala, com as maiores notas, frequentemente tirando notas máximas sem muito esforço."
 
-    "Sua constância em manter médias altas o fez pensar que era especial. Achava que seria famoso e rico um dia."
+    "Sua constância em manter médias altas era algo comum e o fez pensar que era especial. Achava que seria famoso e rico um dia."
 
     pensa "Quando eu era criança, eu sempre fui um dos melhores alunos da sala."
     pensa "E sempre tive facilidade em tirar notas altas."
@@ -19,7 +19,7 @@ label cap1_kusunoki:
     nvl clear
 
     pensa "Eu olhava para as outras crianças da sala e não tinha habilidade nem humildade para esconder isso."
-    pensa "Naturalmente, meus colegas não gostavam de mim."
+    pensa "Isso, naturalmente, fez com que meus colegas não gostassem de mim."
 
     nvl clear
 
@@ -30,24 +30,40 @@ label cap1_kusunoki:
     nvl clear
 
     pensa "De algum jeito, ela era a única pessoa com quem eu conseguia conversar."
-    pensa "Nossas casas eram bem próximas, nossos pais eram amigos e estudávamos na mesma sala."
+    pensa "Nossas casas eram bem próximas, nossos pais eram amigos, estudávamos na mesma sala."
     pensa "Nos conhecíamos desde a infância."
 
     nvl clear
 
     "Kusunoki também se lembra de uma promessa que os dois fizeram quando tinham 10 anos."
 
-    "Em um festival escolar, perto do fim do ano, ele e Himeno estavam sentados em um lugar mais reservado."
+    "Em um festival escolar, próximo do fim do ano, ele e Himeno estavam sentados em um lugar mais reservado."
 
-    "Himeno disse que, quando ambos tivessem 20 anos e fossem ricos, famosos ou reconhecidos, caso nenhum dos dois tivesse se casado até lá, eles deveriam se encontrar e se casar."
+    "Himeno disse que, quando ambos tivessem 20 anos e se tornassem ricos, famosos ou reconhecidos, caso nenhum dos dois tivesse se casado até lá, eles deveriam se encontrar e se casar."
+
+    h "Nós dois somos os melhores alunos da sala. Ninguém da nossa turma, nem das outras salas, tem as maiores notas como nós."
+
+    k "Eu já sei disso."
+
+    h "Não é só isso. Se continuarmos assim, vamos entrar em qualquer universidade do Japão, vamos ter futuros brilhantes."
+
+    h "Kusunoki, daqui a 10 anos, quando nós tivermos 20 anos e formos ricos e famosos… caso nenhum de nós se case até lá, nós devemos nos casar."
+
+    "..."
+
+    k "O quê? Isso é sério?"
+
+    "Himeno começa a rir, com um pouco de nervosismo e vergonha."
+
+    h "É só uma piada…"
 
     "Era apenas uma promessa entre duas crianças. Mas Kusunoki a manteve por 10 anos."
 
+
+# 2. A NOITE DO DINHEIRO
 label cap1_noite:
 
     scene bg rua_vazia with fade
-
-    #A partir daqui o hud completo aparece, com saldo e dia
 
     $ ganhar(300000)
     $ set_dias("90")
@@ -55,39 +71,50 @@ label cap1_noite:
 
     "No começo da noite, Kusunoki sai do prédio com o dinheiro em mãos, dentro de um envelope."
 
-    pensa "No fim, eu vendi toda a minha expectativa de vida, ficando apenas com três meses."
+    pensa "No fim, eu vendi toda minha expectativa de vida, ficando apenas com três meses."
 
-    #Mercado
+    nvl clear
+
     scene bg mercado with fade
     $ set_hora("PM 07:20")
 
     "Kusunoki vai até um mercado."
 
-    "Na sua primeira compra com o dinheiro, ele gasta com latas de sake barato e bebida alcoólica de qualidade mediana."
+    "Em sua primeira compra com o dinheiro, ele gasta com latas de sake barato e bebida alcoólica de qualidade mediana."
 
     $ gastar(2800)
 
-    #Volta para casa
     scene bg rua_vazia with fade
 
     "Caminhando de volta para o apartamento, ele se questiona sobre o porquê de estar bebendo."
 
-    "Começa a ficar triste com isso. Então decide se afogar ainda mais na bebida para, ironicamente, esquecer que está bebendo."
+    "Começa a ficar triste com isso. Então decide se afogar ainda mais em bebida para, ironicamente, esquecer que está bebendo."
 
+    pensa "Por que eu estou bebendo?"
+    pensa "Estou comemorando ou afogando minha tristeza?"
+
+    nvl clear
+
+    "Kusunoki começa a beber ainda mais para esquecer que está bebendo."
+
+
+# 3. MIYAGI CHEGA
 label cap1_miyagi:
-    
-    scene bg apartamento with fade
-    $ set_hora("AM 09:11") 
 
-    "No dia seguinte, Kusunoki acorda com a pior ressaca de sua vida, ao ouvir alguém batendo na porta."
+    scene bg apartamento with fade
+    $ set_hora("AM 09:11")
+
+    "No dia seguinte, Kusunoki acorda com a pior ressaca de sua vida ao ouvir alguém batendo na porta."
 
     play music "audio/music/by_your_side.mp3" fadein 2.0
 
     "Era a jovem que o atendeu ontem."
 
-    k "Não foi você quem avaliou a minha expectativa de vida ontem?"
+    k "Você foi a atendente que me atendeu ontem?"
 
-    m "Você está correto. A partir de hoje, serei a sua observadora."
+    m "Sim, você está certo. A partir de hoje, serei sua observadora."
+
+    k "... oi?"
 
     m "Caso não tenha explicado ontem: é protocolo da empresa. Quando a expectativa de vida de alguém é inferior a um ano, outra pessoa precisa observá-lo nesse intervalo."
 
@@ -101,7 +128,7 @@ label cap1_miyagi:
 
     "Algum tempo se passa, e o silêncio toma conta do apartamento."
 
-    "Ele não consegue dormir, nem agir normalmente sob a observação de uma jovem que não conhece."
+    "Ele não consegue dormir, nem agir normalmente sob a presença e a observação de uma jovem que não conhece."
 
     m "Está tudo bem você fingir que não estou aqui e se comportar normalmente."
 
@@ -114,6 +141,7 @@ label cap1_miyagi:
     m "Miyagi."
 
 
+# 4. TESTE PSICOLÓGICO
 label cap1_teste:
 
     $ set_hora("AM 09:40")
@@ -128,27 +156,43 @@ label cap1_teste:
 
     "Miyagi começa a perguntar, anotando tudo em uma agenda."
 
-    # 10 perguntas
     call teste_psicologico
 
     "Miyagi devolve um papel com um texto, para ajudar Kusunoki a se conhecer melhor."
 
     call mostrar_laudo
 
-    m "Isso esclareceu as coisas? Farei mais testes eventualmente."
+    m "Farei mais testes eventualmente."
 
-    k "Eu compreendo."
+    m "Esclareceu algo em você?"
+
+    k "Tá… mas esse resultado não foi muito preciso."
+
+    k "Ele não é coerente com quem eu realmente sou."
+
+    m "O resultado não foi coerente com quem você é… ou com quem você sempre foi?"
+
+    "Silêncio brutal. Por longos segundos, para Kusunoki, pareceram horas."
+
+    k "Isso é uma pergunta filosófica ou você está tentando me ajudar de alguma forma?"
+
+    m "Meu papel como observadora é justamente ajudá-lo a fazer escolhas prudentes no pouco tempo que você possui."
 
 
+# 5. A LISTA DE DESEJOS E A DISCUSSÃO
 label cap1_lista:
 
     $ set_hora("AM 11:00")
 
-    "O silêncio completo volta a pairar sobre o apartamento."
+    pensa "Realmente… ter passado a noite inteira bebendo foi o pior jeito de começar meus últimos três meses."
 
-    "Kusunoki percebe que passar a noite bebendo foi o pior jeito de começar seus últimos meses."
+    nvl clear
 
-    "Então ele pega um caderno e uma caneta e decide fazer uma lista de coisas que quer fazer."
+    k "Preciso fazer algo…"
+
+    "Ele pega um caderno e uma caneta e começa a fazer uma lista de coisas que quer fazer."
+
+    "No início, ele escreve coisas superficiais. Mas, à medida que escreve, seus desejos ficam mais pessoais."
 
     pensa "Não ir mais para a faculdade."
     pensa "Não trabalhar."
@@ -156,20 +200,14 @@ label cap1_lista:
 
     nvl clear
 
-    "À medida que escreve, seus desejos ficam mais pessoais."
-
     pensa "Conversar com Akihiko."
     pensa "Se encontrar com Himeno."
 
     nvl clear
 
-    "Miyagi lê esse trecho."
-
     m "Sugiro que não faça isso."
 
     stop music
-
-    "Kusunoki fica irritado."
 
     k "Os observadores agora têm o dever de se intrometer nas questões pessoais das outras pessoas?"
 
@@ -181,7 +219,7 @@ label cap1_lista:
 
     m "Não… senhor Kusunoki. De fato, conheço previamente os principais episódios do seu passado."
 
-    m "Entretanto, tudo que sei sobre a sua vida futura se baseia em probabilidades do que aconteceria."
+    m "Entretanto, tudo que sei sobre a sua vida futura se baseia em probabilidades prováveis do que aconteceria."
 
     m "É claro que, agora, são apenas informações sem importância, já que você mudou seu futuro drasticamente ao vender sua expectativa de vida."
 
@@ -199,7 +237,7 @@ label cap1_lista:
 
     k "Minha memória já está estragada há muito tempo…"
 
-    k "E talvez você esteja dizendo isso para tentar me proteger. Mas talvez eu não quisesse ouvir isso de você."
+    k "E talvez você esteja dizendo isso porque está tentando me proteger e me ajudar… Mas talvez eu não quisesse ouvir isso de você."
 
     k "Talvez eu quisesse ouvir isso diretamente da boca da Himeno."
 
@@ -217,11 +255,12 @@ label cap1_lista:
 
     nvl clear
 
-    "Mas ele percebe, sutilmente, que a expressão de Miyagi não estava mais neutra como antes. Parecia um pouco triste."
+    "Ele percebe, sutilmente, que a expressão de Miyagi não estava mais neutra como antes. Parecia um pouco triste."
 
-    "Ele sente um pouco de culpa, mas ignora logo depois."
+    "Ele sente um pouco de culpa, mas logo ignora."
 
 
+# 6. A LIGAÇÃO PARA AKIHIKO (primeira escolha)
 label cap1_ligacao:
 
     scene bg rua_vazia with fade
@@ -229,19 +268,19 @@ label cap1_ligacao:
 
     "Kusunoki sai do apartamento e desce até a entrada do prédio."
 
-    k "Vou ligar para alguém. Você não precisa me seguir."
+    k "Eu já volto. Só vou ligar para alguém."
 
-    "Miyagi o acompanha mesmo assim, sem dizer uma única palavra."
+    "Miyagi se levanta e o segue sem dizer nada."
 
     "Kusunoki pega o telefone e liga para um amigo do ensino médio, Akihiko."
 
     "Eles eram muito próximos, ambos muito inteligentes. Conversavam diariamente e se ajudavam com trabalhos e projetos do colégio."
 
-    "No último ano, Akihiko passou a fazer novos amigos e a querer se enturmar. Kusunoki nunca teve facilidade nem interesse em socializar com desconhecidos."
+    "Kusunoki tinha muita consideração por ele. Porém, no último ano do colégio, Akihiko passou a fazer novos amigos e a querer se enturmar. Kusunoki nunca teve facilidade nem interesse em socializar com desconhecidos."
 
-    "Aos poucos, a amizade esfriou. Eles pararam de conversar depois do ensino médio."
+    "Aos poucos, a amizade esfriou. Eles pararam de conversar depois que terminaram o ensino médio."
 
-    "Agora, com apenas três meses de vida, ele se vê ligando para ele."
+    "Agora, com apenas três meses de vida, ele se vê ligando para Akihiko."
 
     play sound "audio/sfx/sfx_telefone_akihiko.mp3"
 
@@ -278,8 +317,10 @@ label cap1_ligacao:
 
     "Ele religa o celular e escreve uma mensagem de texto, escolhendo cuidadosamente cada uma de suas palavras."
 
-    "Ele pergunta se os dois poderiam se reencontrar."
+    "Ele envia a mensagem, perguntando se os dois poderiam se reencontrar novamente."
 
+
+# 7. O JANTAR E A CONVERSA HONESTA
 label cap1_jantar:
 
     play music "audio/music/see_you_tomorrow.mp3" fadein 2.0
@@ -289,27 +330,29 @@ label cap1_jantar:
 
     "Eles voltam ao apartamento. Kusunoki prepara algo para ambos comerem e, enquanto come, se afoga em sake barato."
 
-    k "O que você está escrevendo?"
+    k "O que você está anotando?"
 
-    m "Apenas um diário de observação. Registro os acontecimentos e relato o estado psicológico do senhor Kusunoki."
+    m "É apenas um diário de observação."
+
+    k "Mas o que especificamente você escreve?"
+
+    m "Escrevo um relatório sobre seu estado psicológico, além dos acontecimentos principais que ocorrem ao longo dos seus últimos meses."
 
     "Kusunoki começa um monólogo sobre o próprio estado."
 
-    k "Com esses três meses restantes, com meus ¥300.000, eu vou mudar."
+    k "Com meus três meses restantes, com meus 300 mil ienes, eu vou mudar."
 
-    k "Eu vou dar a volta por cima e me vingar desse mundo injusto."
+    k "Eu sei que eles erraram o valor. É muito baixo para qualquer padrão. Eu vou fazer com que cada um dos que estimaram minha expectativa de vida desse jeito se arrependa do erro que cometeram. Eu vou dar a volta por cima e me vingar desse mundo injusto."
 
-    "Depois de alguns segundos de silêncio…"
+    "Kusunoki começa a beber sua terceira lata de sake."
 
     m "É o que todos dizem."
 
-    m "Apesar de ser uma pessoa sem esperança antes, agora que você percebeu seus erros, você acha que conseguirá fazer alguma coisa…"
-
-    m "Isso é um erro de julgamento crítico."
+    m "Apesar de ser uma pessoa sem esperança antes, agora que você percebeu seus erros, você acha que conseguirá fazer alguma coisa… Isso é um erro de julgamento crítico."
 
     "Por um instante, Kusunoki perde a anestesia que a bebida lhe trazia e, em um raio de lucidez, decide prestar atenção ao que Miyagi diz."
 
-    m "Senhor Kusunoki, a razão pela qual sua expectativa de vida foi avaliada em ¥300.000 é porque você, nesses 30 anos… não realizou nada."
+    m "Senhor Kusunoki, a razão pela qual sua expectativa de vida foi avaliada em ¥300.000 é porque você, na rota original de sua vida, em 30 anos… não realizou nada."
 
     m "O que um homem que não realizou nada em 30 anos poderá fazer em meros três meses?"
 
@@ -317,11 +360,9 @@ label cap1_jantar:
 
     m "Três meses são muito pouco para mudar algo significativo. No entanto, também é muito tempo para não fazer nada."
 
-    m "Você não concorda que é mais sensato acumular uma série de pequenas, porém certas, alegrias?"
+    m "Você não concorda que é mais sensato acumular uma série de pequenas, porém certas alegrias, e reparar o que for possível do seu passado, em vez de tentar mudar tudo o que há de errado em você em uma noite?"
 
-    k "Tá bom… eu entendi o que você quer dizer. O que você diz faz sentido."
-
-    k "Eu só…"
+    k "Tá bom… eu entendi o que você quer dizer. O que você diz faz sentido. Eu só…"
 
     k "… ainda não consigo entender totalmente o quão inútil eu realmente sou."
 
@@ -342,20 +383,19 @@ label cap1_jantar:
     m "Espero que não ocorra."
 
 
+# 8. O FUTURO QUE ELE PERDEU (sem música, sem som)
 label cap1_futuro:
 
     stop music
     stop sound
 
-    "Miyagi começa a contar o futuro que Kusunoki perdeu."
-
     m "Primeiramente, seus anos na faculdade iriam se passar em um piscar de olhos."
 
-    m "Você apenas paga contas, joga no computador, estuda para as provas, escuta músicas e dorme."
+    m "Você apenas paga contas, joga jogos no computador, estuda para as provas, escuta músicas e dorme."
 
     m "Você se forma sem aprender nada em particular."
 
-    m "Embora seu bom histórico escolar lhe renda um trabalho decente e com bom salário, você acaba em um emprego exaustivo, de alta carga horária."
+    m "Embora seu bom histórico escolar lhe renda um trabalho decente e com um bom salário, você acaba em um emprego exaustivo, de alta carga horária."
 
     m "Você praticamente só se desloca entre sua casa e seu trabalho. Seus olhos estão sempre vazios e cansados, e você se sente exausto e moído todos os dias."
 
@@ -363,13 +403,13 @@ label cap1_futuro:
 
     m "Antes que você perceba, está se aproximando dos 30 anos completamente na solidão."
 
-    m "Você acaba comprando uma moto nova de alta cilindrada e começa a andar de moto sem rumo."
+    m "Você acaba comprando uma moto nova de potência elevada e começa a andar de moto sem rumo."
 
     m "Como você sabe, é um hábito perigoso. Em poucos meses, você sofre um acidente de moto."
 
     m "O único alívio é que ninguém mais se feriu: você foi o único envolvido na colisão."
 
-    m "Seu corpo ficaria muito debilitado, com ferimentos que deixariam cicatrizes e marcas profundas."
+    m "Seu corpo ficaria muito debilitado, com ferimentos que deixariam cicatrizes profundas."
 
     m "Você consideraria seriamente desistir, como último recurso."
 
@@ -394,6 +434,14 @@ label cap1_futuro:
 
             pause 5.0
 
+            m "Não se preocupe excessivamente sobre isso."
+
+            m "Você mudou drasticamente o rumo de sua vida ao vender sua expectativa de vida. Além disso, como havia dito, são fortes possibilidades, não a realidade objetiva da sua vida atual."
+
+            k "Mas… por que isso iria acontecer?"
+
+            m "Caso não tenha percebido ainda, suas escolhas têm consequências… consequências das quais nem o tempo poderá cobri-las."
+
         "Perguntar o porquê o futuro é tão sombrio":
             $ reacao_futuro = "pergunta"
 
@@ -411,6 +459,8 @@ label cap1_futuro:
             k "Que futuro sombrio…"
 
 
+
+# 9. OS FOGOS DE ARTIFÍCIO
 label cap1_fogos:
 
     scene bg noite_estrelada with fade
@@ -424,9 +474,7 @@ label cap1_fogos:
 
     "Miyagi se levanta e começa a assisti-los, demonstrando interesse por algo pela primeira vez."
 
-    k "Talvez fosse melhor vender toda a minha expectativa de vida de uma vez."
-
-    k "E eu quero ficar sozinho, sem ser observado por ninguém."
+    k "Talvez fosse melhor vender toda a minha expectativa de vida de uma vez. E eu quero ficar sozinho, sem ser observado por ninguém."
 
     m "O senhor ainda tem mais duas transações de vida útil disponíveis."
 
@@ -441,6 +489,7 @@ label cap1_fogos:
     "Alguns dias se passam."
 
 
+# 10. A CARTA E A CÁPSULA DO TEMPO
 label cap1_capsula:
 
     play music "audio/music/lost_library.mp3" fadein 2.0
@@ -458,6 +507,18 @@ label cap1_capsula:
 
     "Mas a cápsula nunca foi desenterrada."
 
+    pensa "Cápsula do tempo… eu me lembro."
+    pensa "Na quinta série, nossa turma enterrou uma cápsula do tempo perto da escola."
+    pensa "Cada aluno tinha que escrever uma carta para si mesmo, para ler dez anos depois."
+
+    nvl clear
+
+    pensa "Eu não quis participar. Achei uma perda de tempo."
+    pensa "Nossa turma nunca desenterrou aquela cápsula. Acho que os professores só se esqueceram disso…"
+    pensa "Mas… a Himeno participou. Provavelmente a carta dela ainda está lá."
+
+    nvl clear
+
     "Kusunoki se levanta do chão do apartamento."
 
     k "Vamos desenterrar uma cápsula do tempo."
@@ -470,7 +531,7 @@ label cap1_capsula:
 
     k "Eu não tenho… um bom passado ou boas lembranças nessa cidade."
 
-    "A conversa se encerra e o silêncio paira novamente sobre os dois."
+    "A conversa se encerra, e o silêncio paira novamente sobre os dois."
 
     "Miyagi pega um livro para ler. Kusunoki volta a se sentar no chão do apartamento, sem dizer nada."
 
@@ -493,28 +554,29 @@ label cap1_capsula:
 
     stop sound fadeout 1.5
 
-    "Ao desenterrar e abrir a cápsula, ele vê as cartas de todos os antigos colegas de turma. Algumas estão mais conservadas que outras, mas todas legíveis."
+    "Ao desenterrar e abrir a cápsula, ele vê as cartas de todos os antigos colegas de turma. Algumas estão mais conservadas que outras, mas todas são legíveis."
 
-    "Há também um mapa da sala com os nomes de todos os colegas daquele ano, com setas apontando para o melhor amigo de cada aluno. Uma teia de amizades da turma."
+    "Na cápsula havia também um mapa da sala com os nomes de todos os colegas daquele ano, com setas apontando para o melhor amigo de cada um, como uma teia de amizades da turma."
 
     "Ironicamente, o único nome isolado na folha é o de Kusunoki. Ninguém o apontou como amigo, nem o mencionou nas cartas."
 
-    "Não há nenhuma carta com o nome de Himeno, e nem o nome dela aparece na teia de amizades. Se aparecesse, ela o teria colocado como amigo."
+    "Não há nenhuma carta com o nome de Himeno, e o nome dela também não aparece na teia de amizades. Se aparecesse, ela o teria colocado como amigo."
 
-    "Além das cartas, há uma foto de toda a turma daquele ano."
+    "Além das cartas, havia uma foto de toda a turma daquele ano."
 
     "Kusunoki pega a foto, enterra a cápsula novamente e vai embora para pegar o último metrô da noite."
 
 
+# 11. O CAMINHO ATÉ O METRÔ
 label cap1_metro:
 
     scene bg rua_vazia with fade
 
     play ambiente "audio/sfx/amb_noite_cidade.mp3" fadein 2.0
 
-    "Depois de uma caminhada em silêncio entre os dois, Miyagi diz calmamente."
+    "Depois de uma caminhada em silêncio, Miyagi diz calmamente."
 
-    m "Espero que entenda agora… Você não deve se apegar demais ao seu passado, como fez agora."
+    m "Espero que entenda agora… Você não deve se apegar demais ao seu passado como fez agora."
 
     "Kusunoki sente o impulso de contrariar ou negar a fala dela, mas só consegue pensar…"
 
@@ -532,11 +594,11 @@ label cap1_metro:
 
     m "Depois do ensino médio, você tentou falar com o senhor Akihiko?"
 
-    m "Você tentou conversar e ser amigo de algum colega da sua sala?"
+    m "Você tentou conversar e ser amigo de algum colega de sua sala?"
 
-    m "Sinto muito por lembrar, mas… você não acha que se apegar ao passado e se culpar agora só lhe trará um remorso sem fruto algum de mudança?"
+    m "Sinto muito por lembrar, mas… você não acha que se apegar ao passado… e se culpar agora só lhe trará um remorso sem fruto algum de mudança?"
 
-    "Kusunoki fica em completo silêncio, com o rosto fechado, como em estado de negação, como se nem ao menos tivesse ouvido."
+    "Kusunoki fica em completo silêncio, com o rosto fechado, em estado de negação, como se nem ao menos tivesse ouvido."
 
     pause 3.0
 
@@ -547,16 +609,19 @@ label cap1_metro:
 
     play sound "audio/sfx/sfx_metro_fim_capitulo.mp3"
 
-    "Os dois pegam o último metrô da noite. O vagão está vazio, apenas com Kusunoki e Miyagi."
+    "Os dois pegam o último metrô da noite, por volta das 22h. O vagão está vazio, apenas com Kusunoki e Miyagi."
 
     "Miyagi se senta um pouco mais afastada e começa a ler um livro para passar o tempo."
 
     "Depois de longos minutos em silêncio, Kusunoki tira do bolso a foto da turma de quando tinha dez anos."
 
-    "Ele olha atentamente para cada colega. Muitos ele nem reconhece. Mas, ao olhar para si mesmo aos 10 anos, ele pensa consigo…"
+    "Ele olha atentamente para cada colega. Muitos ele nem reconhece. Mas, ao olhar para si mesmo aos 10 anos, pensa consigo…"
 
     pensa "A vida inteira… eu achei que seria alguém importante."
     pensa "Achei que me tornaria diferente dos outros."
+
+    nvl clear
+
     pensa "No fim…"
     pensa "não me tornei nada."
 
@@ -566,9 +631,10 @@ label cap1_metro:
 
     "Seus olhos lacrimejam em silêncio, sem fazer nenhum barulho. Ele tenta ao máximo não chorar na frente de Miyagi e se recompor rapidamente."
 
-    "Miyagi apenas o observa de modo discreto, fingindo que ainda lê seu livro e que não percebeu sua tristeza, sem dizer uma única palavra."
+    "Miyagi apenas observa Kusunoki de modo discreto, fingindo que ainda lê seu livro e que não percebeu sua tristeza, sem dizer uma única palavra."
 
 
+# 12. FIM DO CAPÍTULO 1
 label cap1_fim:
 
     stop sound fadeout 2.0
