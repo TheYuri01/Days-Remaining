@@ -1,4 +1,4 @@
-#dinheiro, hora, dias_restantes, flags de escolha
+#dinheiro, hora, dias_restantes, escolhas
 #HUD
 default hora_atual = "06:40"
 default dias_restantes = "11.051"

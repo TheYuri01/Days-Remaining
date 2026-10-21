@@ -4,9 +4,7 @@ label intro:
 
     # 1. AULA
 
-    play music "audio/music/menu.mp3" fadein 2.0
-
-    play sound "audio/sfx/amb_sala_aula.mp3" loop
+    play ambiente "audio/sfx/amb_sala_aula.mp3" loop
 
     scene black with fade
 
@@ -42,9 +40,9 @@ label intro:
     p "Não existe resposta certa para essa pergunta."
     p "Mas deve existir uma resposta certa."
 
-    "Dez anos depois, Kusunoki descobriria que uma resposta certa realmente existia."
-
-    stop sound
+    "Dez anos depois, quando Kusunoki completa 20 anos, ele descobriria que uma resposta certa realmente existia."
+    
+    stop ambiente
 
     # 2. PRESENTE
 
@@ -94,7 +92,7 @@ label intro:
 
     ve "Se precisar de ajuda, há uma loja nesta cidade, no quarto andar de um prédio próximo daqui, que realmente compra tempo de vida."
 
-    ve "Mas só vá se precisar."
+    ve "Mas caso você precise, você poderá ir lá. Eles realmente compram tempo de vida."
 
     ve "Não sei todos os detalhes. Parece que eles medem o valor do tempo de vida pelo quanto a sua vida será gratificante."
 
@@ -114,7 +112,7 @@ label intro:
 
     scene bg rua_vazia with fade
 
-    play sound "audio/sfx/amb_noite_cidade.mp3" loop
+    play ambiente "audio/sfx/amb_noite_cidade.mp3" loop
 
     "Kusunoki encontra o prédio e sobe até o quarto andar."
 
@@ -155,7 +153,7 @@ label intro:
 
     "Depois de algumas horas, Kusunoki volta à empresa."
 
-    stop sound
+    stop ambiente
 
     scene black with fade
 
