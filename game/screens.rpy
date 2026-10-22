@@ -251,8 +251,8 @@ screen quick_menu():
             textbutton _("Pular") action Skip() alternate Skip(fast=True, confirm=True)
             textbutton _("Automotivo") action Preference("auto-forward", "toggle")
             textbutton _("Salvar") action ShowMenu('save')
-            textbutton _("Q.Salvar") action QuickSave()
-            textbutton _("Q. Carga") action QuickLoad()
+            textbutton _("Quick Save") action QuickSave()
+            textbutton _("Quick Load") action QuickLoad()
             textbutton _("Prefs") action ShowMenu('preferences')
 
 
@@ -287,10 +287,13 @@ style quick_button_text:
 ## Essa tela está incluída nos menus principal e do jogo e fornece navegação
 ## para outros menus e para iniciar o jogo.
 
-screen navigation():
+screen navigation(main_menu_style=False):
 
     vbox:
-        style_prefix "navigation"
+        if main_menu_style:
+            style_prefix "main_menu_navigation"
+        else:
+            style_prefix "navigation"
 
         xpos gui.navigation_xpos
         yalign 0.5
@@ -298,6 +301,17 @@ screen navigation():
         spacing gui.navigation_spacing
 
         if main_menu:
+
+            if gui.show_name:
+
+                vbox:
+                    style "main_menu_heading"
+
+                    text "[config.name!t]":
+                        style "main_menu_title"
+
+                    text "[config.version]":
+                        style "main_menu_version"
 
             textbutton _("Início") action Start()
 
@@ -307,7 +321,7 @@ screen navigation():
 
             textbutton _("Salvar") action ShowMenu("save")
 
-        textbutton _("Carga") action ShowMenu("load")
+        textbutton _("Carregar") action ShowMenu("load")
 
         textbutton _("Preferências") action ShowMenu("preferences")
 
@@ -343,6 +357,18 @@ style navigation_button:
 style navigation_button_text:
     properties gui.text_properties("navigation_button")
 
+style main_menu_navigation_button is navigation_button:
+    xsize 600
+    background None
+    hover_background "gui/main_menu_hover.png"
+    selected_background None
+    selected_hover_background "gui/main_menu_hover.png"
+
+style main_menu_navigation_button_text is navigation_button_text:
+    xalign 0.5
+    idle_color "#303030"
+    hover_color "#ffffff"
+    selected_hover_color "#b81a1a"
 
 ## Tela do menu principal ######################################################
 ##
@@ -363,47 +389,33 @@ screen main_menu():
 
     ## A instrução de uso inclui outra tela dentro desta. O conteúdo real do
     ## menu principal está na tela de navegação.
-    use navigation
-
-    if gui.show_name:
-
-        vbox:
-            style "main_menu_vbox"
-
-            text "[config.name!t]":
-                style "main_menu_title"
-
-            text "[config.version]":
-                style "main_menu_version"
-
+    use navigation(main_menu_style=True)
 
 style main_menu_frame is empty
-style main_menu_vbox is vbox
+style main_menu_heading is vbox
 style main_menu_text is gui_text
 style main_menu_title is main_menu_text
 style main_menu_version is main_menu_text
 
-style main_menu_frame:
-    xsize 420
-    yfill True
-
-    background "gui/overlay/main_menu.png"
-
-style main_menu_vbox:
-    xalign 1.0
-    xoffset -30
-    xmaximum 1200
-    yalign 1.0
-    yoffset -30
+style main_menu_heading:
+    xsize 600
+    ysize 100
+    spacing 4
+    yoffset -60
 
 style main_menu_text:
     properties gui.text_properties("main_menu", accent=True)
+    xalign 0.5
+    textalign 0.5
+    color "#000000"
 
 style main_menu_title:
     properties gui.text_properties("title")
+    color "#000000"
 
 style main_menu_version:
     properties gui.text_properties("version")
+    color "#000000"
 
 
 ## Tela do menu do jogo ########################################################
@@ -597,7 +609,7 @@ screen load():
 
     tag menu
 
-    use file_slots(_("Carga"))
+    use file_slots(_("Carregar"))
 
 
 screen file_slots(title):

@@ -38,7 +38,7 @@ define gui.idle_color = '#888888'
 define gui.idle_small_color = '#aaaaaa'
 
 ## A cor que é usada para botões e barras que passam pelo mouse.
-define gui.hover_color = '#66c1e0'
+define gui.hover_color = '#000000'
 
 ## A cor usada em um botão de texto quando ele está selecionado, mas não
 ## focalizado. Um botão estará selecionado se for a tela atual ou o valor de
@@ -62,13 +62,13 @@ define gui.interface_text_color = '#ffffff'
 ## Fontes e tamanhos de fonte ##################################################
 
 ## A fonte usada para o texto do jogo.
-define gui.text_font = "DejaVuSans.ttf"
+define gui.text_font = "fonts/SourceSerifPro-Regular.ttf"
 
 ## A fonte usada para os nomes dos caracteres.
-define gui.name_text_font = "DejaVuSans.ttf"
+define gui.name_text_font = "fonts/SourceSerifPro-Regular.ttf"
 
 ## A fonte usada para o texto fora do jogo.
-define gui.interface_text_font = "DejaVuSans.ttf"
+define gui.interface_text_font = "fonts/ShareTechMono-Regular.ttf"
 
 ## O tamanho do texto normal do diálogo.
 define gui.text_size = 33
@@ -154,12 +154,12 @@ define gui.dialogue_text_xalign = 0.0
 
 ## A largura e a altura de um botão, em pixels. Se nenhum, Ren'Py calcula um
 ## tamanho.
-define gui.button_width = None
+define gui.button_width = 100
 define gui.button_height = None
 
 ## As bordas em cada lado do botão, na ordem esquerda, superior, direita e
 ## inferior.
-define gui.button_borders = Borders(6, 6, 6, 6)
+define gui.button_borders = Borders(10, 10, 10, 10)
 
 ## Se for True, a imagem de fundo será lado a lado. Se for False, a imagem de
 ## fundo será dimensionada linearmente.
@@ -234,7 +234,7 @@ define gui.choice_button_text_insensitive_color = '#8888887f'
 ## O botão salvar slot.
 define gui.slot_button_width = 414
 define gui.slot_button_height = 309
-define gui.slot_button_borders = Borders(15, 15, 15, 15)
+define gui.slot_button_borders = Borders(30, 30, 30, 30)
 define gui.slot_button_text_size = 21
 define gui.slot_button_text_xalign = 0.5
 define gui.slot_button_text_idle_color = gui.idle_small_color
