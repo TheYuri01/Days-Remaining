@@ -1354,32 +1354,40 @@ style notify_text:
 
 screen nvl(dialogue, items=None):
 
-    window:
-        style "nvl_window"
+    add "gui/dialogue_frame.png"
 
-        has vbox:
-            spacing gui.nvl_spacing
+    fixed:
+        xpos 218
+        ypos 710
+        xsize 1470
+        ysize 336
 
-        ## Exibe o diálogo em uma vpgrid ou na vbox.
-        if gui.nvl_height:
+        vbox:
+            xfill True
+            yfill True
+            spacing 12
 
-            vpgrid:
-                cols 1
-                yinitial 1.0
+            for d in dialogue:
+                hbox:
+                    xfill True
+                    spacing 24
 
-                use nvl_dialogue(dialogue)
+                    if d.who is not None:
+                        text d.who:
+                            id d.who_id
+                            style "nvl_frame_name"
+                            xsize 268
+                            yalign 0.0
 
-        else:
+                    text d.what:
+                        id d.what_id
+                        style "nvl_frame_dialogue"
+                        xsize 1120
 
-            use nvl_dialogue(dialogue)
-
-        ## Exibe o menu, se fornecido. O menu poderá ser exibido incorretamente
-        ## se config.narrator_menu estiver definido como True.
-        for i in items:
-
-            textbutton i.caption:
-                action i.action
-                style "nvl_button"
+            for i in items:
+                textbutton i.caption:
+                    action i.action
+                    style "nvl_button"
 
     add SideImage() xalign 0.0 yalign 1.0
 
@@ -1412,6 +1420,15 @@ style nvl_entry is default
 
 style nvl_label is say_label
 style nvl_dialogue is say_dialogue
+style nvl_frame_name is say_label:
+    xpos 0
+    ypos 0
+    xalign 0.0
+    yalign 0.0
+
+style nvl_frame_dialogue is say_dialogue:
+    xpos 0
+    ypos 0
 
 style nvl_button is button
 style nvl_button_text is button_text

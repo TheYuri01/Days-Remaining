@@ -12,30 +12,32 @@ label cap1_kusunoki:
 
     "Sua constância em manter médias altas era algo comum e o fez pensar que era especial. Achava que seria famoso e rico um dia."
 
-    pensa "Quando eu era criança, eu sempre fui um dos melhores alunos da sala."
-    pensa "E sempre tive facilidade em tirar notas altas."
-    pensa "Então pensei que cresceria e seria rico ou reconhecido um dia."
+    "Quando eu era criança, eu sempre fui um dos melhores alunos da sala."
+    "E sempre tive facilidade em tirar notas altas."
+    "Então pensei que cresceria e seria rico ou reconhecido um dia."
 
     nvl clear
 
-    pensa "Eu olhava para as outras crianças da sala e não tinha habilidade nem humildade para esconder isso."
-    pensa "Isso, naturalmente, fez com que meus colegas não gostassem de mim."
+    "Eu olhava para as outras crianças da sala e não tinha habilidade nem humildade para esconder isso."
+    "Isso, naturalmente, fez com que meus colegas não gostassem de mim."
 
     nvl clear
 
-    pensa "Eu sempre tive médias altas, mas não era o único que conseguia isso."
-    pensa "Sim… Himeno."
-    pensa "Por causa dela, nenhum de nós dois conseguia ser o primeiro da turma."
+    "Eu sempre tive médias altas, mas não era o único que conseguia isso."
+    "Sim… Himeno."
+    "Por causa dela, nenhum de nós dois conseguia ser o primeiro da turma."
 
     nvl clear
 
-    pensa "De algum jeito, ela era a única pessoa com quem eu conseguia conversar."
-    pensa "Nossas casas eram bem próximas, nossos pais eram amigos, estudávamos na mesma sala."
-    pensa "Nos conhecíamos desde a infância."
+    "De algum jeito, ela era a única pessoa com quem eu conseguia conversar."
+    "Nossas casas eram bem próximas, nossos pais eram amigos, estudávamos na mesma sala."
+    "Nos conhecíamos desde a infância."
 
     nvl clear
 
     "Kusunoki também se lembra de uma promessa que os dois fizeram quando tinham 10 anos."
+
+    scene bg festival_verao at background_in_frame with dissolve
 
     "Em um festival escolar, próximo do fim do ano, ele e Himeno estavam sentados em um lugar mais reservado."
 
@@ -71,7 +73,7 @@ label cap1_noite:
 
     "No começo da noite, Kusunoki sai do prédio com o dinheiro em mãos, dentro de um envelope."
 
-    pensa "No fim, eu vendi toda minha expectativa de vida, ficando apenas com três meses."
+    "No fim, eu vendi toda minha expectativa de vida, ficando apenas com três meses."
 
     nvl clear
 
@@ -90,8 +92,8 @@ label cap1_noite:
 
     "Começa a ficar triste com isso. Então decide se afogar ainda mais em bebida para, ironicamente, esquecer que está bebendo."
 
-    pensa "Por que eu estou bebendo?"
-    pensa "Estou comemorando ou afogando minha tristeza?"
+    "Por que eu estou bebendo?"
+    "Estou comemorando ou afogando minha tristeza?"
 
     nvl clear
 
@@ -148,7 +150,7 @@ label cap1_teste:
 
     m "Talvez, para entender melhor como você pensa, você deva responder dez perguntas sobre si mesmo."
 
-    m "É um protocolo da empresa. Ajuda o indivíduo a se conhecer e a fazer escolhas melhores, baseadas em como ele pensa e se comporta diante dos outros."
+    m "É um protocolo da empresa. Ajuda o indivíduo a se conhecer e a fazer escolhas melhores, baseadas em como ele e se comporta diante dos outros."
 
     m "Não pense demais. Apenas responda com honestidade."
 
@@ -184,7 +186,7 @@ label cap1_lista:
 
     $ set_hora("AM 11:00")
 
-    pensa "Realmente… ter passado a noite inteira bebendo foi o pior jeito de começar meus últimos três meses."
+    "Realmente… ter passado a noite inteira bebendo foi o pior jeito de começar meus últimos três meses."
 
     nvl clear
 
@@ -194,14 +196,14 @@ label cap1_lista:
 
     "No início, ele escreve coisas superficiais. Mas, à medida que escreve, seus desejos ficam mais pessoais."
 
-    pensa "Não ir mais para a faculdade."
-    pensa "Não trabalhar."
-    pensa "Ver lugares bonitos."
+    "Não ir mais para a faculdade."
+    "Não trabalhar."
+    "Ver lugares bonitos."
 
     nvl clear
 
-    pensa "Conversar com Akihiko."
-    pensa "Se encontrar com Himeno."
+    "Conversar com Akihiko."
+    "Se encontrar com Himeno."
 
     nvl clear
 
@@ -251,7 +253,7 @@ label cap1_lista:
 
     m "Faça o que quiser, contanto que não cause problemas aos outros… Não vou impedir."
 
-    pensa "Era isso que eu faria de qualquer jeito."
+    "Era isso que eu faria de qualquer jeito."
 
     nvl clear
 
@@ -263,7 +265,7 @@ label cap1_lista:
 # 6. A LIGAÇÃO PARA AKIHIKO (primeira escolha)
 label cap1_ligacao:
 
-    scene bg rua_vazia at background_in_frame with fade
+    scene bg frente_apartamento at background_in_frame with fade
     $ set_hora("PM 08:31")
 
     "Kusunoki sai do apartamento e desce até a entrada do prédio."
@@ -303,15 +305,15 @@ label cap1_ligacao:
         "Ela está certa…":
             $ escolha_ligacao = "certa"
 
-            pensa "Ela está certa… talvez seja melhor eu apenas enviar uma mensagem para ele, em vez de ligar."
-            pensa "Ele poderá ver quando puder ou tiver tempo…"
+            "Ela está certa… talvez seja melhor eu apenas enviar uma mensagem para ele, em vez de ligar."
+            "Ele poderá ver quando puder ou tiver tempo…"
 
         "Ela está errada…":
             $ escolha_ligacao = "errada"
 
-            pensa "Ela está errada… ela não me conhece de verdade e, mesmo se conhecesse, não deveria dizer algo assim…"
-            pensa "Mas… há algo verdadeiro no que ela diz."
-            pensa "Eu preciso fazer alguma coisa."
+            "Ela está errada… ela não me conhece de verdade e, mesmo se conhecesse, não deveria dizer algo assim…"
+            "Mas… há algo verdadeiro no que ela diz."
+            "Eu preciso fazer alguma coisa."
 
     nvl clear
 
@@ -480,7 +482,7 @@ label cap1_fogos:
 
     "Kusunoki apenas fica em silêncio."
 
-    pensa "Vou manter isso em mente."
+    "Vou manter isso em mente."
 
     nvl clear
 
@@ -507,15 +509,15 @@ label cap1_capsula:
 
     "Mas a cápsula nunca foi desenterrada."
 
-    pensa "Cápsula do tempo… eu me lembro."
-    pensa "Na quinta série, nossa turma enterrou uma cápsula do tempo perto da escola."
-    pensa "Cada aluno tinha que escrever uma carta para si mesmo, para ler dez anos depois."
+    "Cápsula do tempo… eu me lembro."
+    "Na quinta série, nossa turma enterrou uma cápsula do tempo perto da escola."
+    "Cada aluno tinha que escrever uma carta para si mesmo, para ler dez anos depois."
 
     nvl clear
 
-    pensa "Eu não quis participar. Achei uma perda de tempo."
-    pensa "Nossa turma nunca desenterrou aquela cápsula. Acho que os professores só se esqueceram disso…"
-    pensa "Mas… a Himeno participou. Provavelmente a carta dela ainda está lá."
+    "Eu não quis participar. Achei uma perda de tempo."
+    "Nossa turma nunca desenterrou aquela cápsula. Acho que os professores só se esqueceram disso…"
+    "Mas… a Himeno participou. Provavelmente a carta dela ainda está lá."
 
     nvl clear
 
@@ -554,6 +556,8 @@ label cap1_capsula:
 
     stop sound fadeout 1.5
 
+    scene bg capsula_do_tempo at background_in_frame with dissolve
+
     "Ao desenterrar e abrir a cápsula, ele vê as cartas de todos os antigos colegas de turma. Algumas estão mais conservadas que outras, mas todas são legíveis."
 
     "Na cápsula havia também um mapa da sala com os nomes de todos os colegas daquele ano, com setas apontando para o melhor amigo de cada um, como uma teia de amizades da turma."
@@ -568,6 +572,8 @@ label cap1_capsula:
     "Não há nenhuma carta com o nome de Himeno, e o nome dela também não aparece na teia de amizades. Se aparecesse, ela o teria colocado como amigo."
 
     "Além das cartas, havia uma foto de toda a turma daquele ano."
+
+    scene bg escola at background_in_frame with dissolve
 
     "Kusunoki pega a foto, enterra a cápsula novamente e vai embora para pegar o último metrô da noite."
 
@@ -585,11 +591,11 @@ label cap1_metro:
 
     "Kusunoki sente o impulso de contrariar ou negar a fala dela, mas só consegue pensar…"
 
-    pensa "Ela está certa…"
+    "Ela está certa…"
 
     nvl clear
 
-    "Ele pensa isso com uma expressão amarga e levemente irritada."
+    "Ele isso com uma expressão amarga e levemente irritada."
 
     "Miyagi continua, com tom neutro e cirúrgico."
 
@@ -620,15 +626,15 @@ label cap1_metro:
 
     "Depois de longos minutos em silêncio, Kusunoki tira do bolso a foto da turma de quando tinha dez anos."
 
-    "Ele olha atentamente para cada colega. Muitos ele nem reconhece. Mas, ao olhar para si mesmo aos 10 anos, pensa consigo…"
+    "Ele olha atentamente para cada colega. Muitos ele nem reconhece. Mas, ao olhar para si mesmo aos 10 anos, consigo…"
 
-    pensa "A vida inteira… eu achei que seria alguém importante."
-    pensa "Achei que me tornaria diferente dos outros."
+    "A vida inteira… eu achei que seria alguém importante."
+    "Achei que me tornaria diferente dos outros."
 
     nvl clear
 
-    pensa "No fim…"
-    pensa "não me tornei nada."
+    "No fim…"
+    "não me tornei nada."
 
     nvl clear
 
