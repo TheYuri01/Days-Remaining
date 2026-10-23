@@ -558,7 +558,12 @@ label cap1_capsula:
 
     "Na cápsula havia também um mapa da sala com os nomes de todos os colegas daquele ano, com setas apontando para o melhor amigo de cada um, como uma teia de amizades da turma."
 
+    show bg mapa_amizade at truecenter with dissolve
+    $ renpy.pause(3.0, hard=True)
+
     "Ironicamente, o único nome isolado na folha é o de Kusunoki. Ninguém o apontou como amigo, nem o mencionou nas cartas."
+
+    hide bg mapa_amizade with dissolve
 
     "Não há nenhuma carta com o nome de Himeno, e o nome dela também não aparece na teia de amizades. Se aparecesse, ela o teria colocado como amigo."
 
