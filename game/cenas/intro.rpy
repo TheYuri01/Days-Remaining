@@ -6,7 +6,7 @@ label intro:
 
     play ambiente "audio/sfx/amb_sala_aula.mp3" loop
 
-    scene black with fade
+    scene bg sala_aula at background_in_frame with fade
 
     "Uma professora pergunta para a turma."
 
@@ -31,8 +31,8 @@ label intro:
 
     stop music
 
-    pensa "Se estivéssemos falando da vida dela..."
-    pensa "Sim, eu não daria nenhum valor."
+    "Se estivéssemos falando da vida dela..."
+    "Sim, eu não daria nenhum valor."
 
     nvl clear
 
@@ -47,7 +47,7 @@ label intro:
 
     play music "audio/music/snow_valley.mp3" fadein 2.0
 
-    scene black with fade
+    scene bg apartamento at background_in_frame with fade
 
     "A vida de Kusunoki no presente não estava indo bem."
 
@@ -97,19 +97,21 @@ label intro:
 
     # 4. LOJA DE JOGOS
 
+    scene bg loja_jogos at background_in_frame with fade
+
     "Kusunoki acha que aquilo é um golpe ou uma piada."
 
     "Mas algo parecido acontece na loja de jogos, onde o atendente também comenta sobre uma loja que compra tempo de vida."
 
-    pensa "Duas pessoas diferentes contando a mesma história."
-    pensa "E apontando para o mesmo lugar."
-    pensa "Isso é muito estranho. Vou dar uma olhada."
+    "Duas pessoas diferentes contando a mesma história."
+    "E apontando para o mesmo lugar."
+    "Isso é muito estranho. Vou dar uma olhada."
 
     nvl clear
 
     # 5. EMPRESA
 
-    scene bg rua_vazia at background_in_frame with fade
+    scene bg predio_comercial at background_in_frame with fade
 
     play ambiente "audio/sfx/amb_noite_cidade.mp3" loop
 
@@ -129,24 +131,24 @@ label intro:
 
     "Kusunoki decide esperar do lado de fora do prédio."
 
-    scene bg entardecer at background_in_frame with dissolve
+    scene bg banco_comercial at background_in_frame with dissolve
 
     "Ele se senta em um banco e lembra da pergunta que a professora fez dez anos atrás."
 
-    pensa "Naquela época, eu achava que um trabalhador ganha até 300 milhões de ienes."
-    pensa "E que a minha vida valia muito mais que isso."
-    pensa "Eu era o aluno mais inteligente da turma. Achava que um dia seria rico ou famoso."
+    "Naquela época, eu achava que um trabalhador ganha até 300 milhões de ienes."
+    "E que a minha vida valia muito mais que isso."
+    "Eu era o aluno mais inteligente da turma. Achava que um dia seria rico ou famoso."
 
     nvl clear
 
-    pensa "Agora, prestes a estimar quanto vale minha vida, eu estou sendo mais realista."
-    pensa "Espero que ela valha pelo menos 300 milhões."
+    "Agora, prestes a estimar quanto vale minha vida, eu estou sendo mais realista."
+    "Espero que ela valha pelo menos 300 milhões."
 
     nvl clear
 
-    pensa "Mas eu lembro da garota que disse que não se pode dar valor à vida de alguém."
-    pensa "E lembro do meu pensamento sobre a vida dela."
-    pensa "Agora ele me parece muito desagradável."
+    "Mas eu lembro da garota que disse que não se pode dar valor à vida de alguém."
+    "E lembro do meu pensamento sobre a vida dela."
+    "Agora ele me parece muito desagradável."
 
     nvl clear
 
@@ -160,10 +162,10 @@ label intro:
 
     stop music
 
-    pensa "Sr. Kusunoki?"
-    pensa "Eu não disse meu nome em nenhum momento e não dei nenhuma identificação."
-    pensa "Mas esse lugar opera além do senso comum."
-    pensa "Esse é o menor dos problemas."
+    "Sr. Kusunoki?"
+    "Eu não disse meu nome em nenhum momento e não dei nenhuma identificação."
+    "Mas esse lugar opera além do senso comum."
+    "Esse é o menor dos problemas."
 
     nvl clear
 
@@ -171,7 +173,7 @@ label intro:
 
     "Ele olha o documento de avaliação: Valor estimado: ¥ 300.000."
 
-    pensa "Se eu vivesse 80 anos, 300 mil ienes por ano seriam cerca de 24 milhões de ienes..."
+    "Se eu vivesse 80 anos, 300 mil ienes por ano seriam cerca de 24 milhões de ienes..."
 
     nvl clear
 
@@ -179,7 +181,7 @@ label intro:
 
     ae "Você tem 30 anos e três meses restantes, então pode sair com até 300 mil ienes."
 
-    pensa "Minha vida inteira, mais de 30 anos, não vale quase nada."
+    "Minha vida inteira, mais de 30 anos, não vale quase nada."
 
     nvl clear
 
