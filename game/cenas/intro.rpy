@@ -12,7 +12,6 @@ label intro:
 
     p "Se a vida humana tivesse um valor monetário, quanto valeria?"
 
-    play music "audio/music/where_we_used_to_play.mp3" fadein 2.0
 
     "Uma aluna levanta a mão e responde que um assalariado ganha cerca de 100 a 300 milhões de ienes ao longo da vida."
 
@@ -62,7 +61,7 @@ label intro:
 
     # 3. LIVRARIA
 
-    scene bg livraria with fade
+    scene bg livraria at background_in_frame with fade
 
     "Kusunoki vai até uma livraria para vender suas coleções."
 
@@ -72,11 +71,11 @@ label intro:
 
     ve "Então vou levar alguns minutos para avaliar tudo."
 
-    scene bg ceu_bonito with dissolve
+    scene bg ceu_bonito at background_in_frame with dissolve
 
     "Kusunoki sai da loja e espera do lado de fora, olhando para o céu."
 
-    scene bg livraria with dissolve
+    scene bg livraria at background_in_frame with dissolve
 
     "O balconista termina a avaliação e entrega o dinheiro."
 
@@ -110,7 +109,7 @@ label intro:
 
     # 5. EMPRESA
 
-    scene bg rua_vazia with fade
+    scene bg rua_vazia at background_in_frame with fade
 
     play ambiente "audio/sfx/amb_noite_cidade.mp3" loop
 
@@ -130,7 +129,7 @@ label intro:
 
     "Kusunoki decide esperar do lado de fora do prédio."
 
-    scene bg entardecer with dissolve
+    scene bg entardecer at background_in_frame with dissolve
 
     "Ele se senta em um banco e lembra da pergunta que a professora fez dez anos atrás."
 

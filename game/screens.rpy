@@ -97,7 +97,10 @@ style frame:
 
 screen say(who, what):
 
+    add "gui/dialogue_frame.png"
+
     window:
+        style "say_window"
         id "window"
 
         if who is not None:
@@ -108,6 +111,17 @@ screen say(who, what):
                 text who id "who"
 
         text what id "what"
+
+    fixed:
+        text "[hora_atual]":
+            style "say_hud_text"
+            xpos 1390
+            ypos 765
+
+        text "[texto_dinheiro()]":
+            style "say_hud_text"
+            xpos 1390
+            ypos 850
 
 
     ## Se houver uma imagem lateral, exiba-a acima do texto. Não exiba na
@@ -121,6 +135,7 @@ init python:
     config.character_id_prefixes.append('namebox')
 
 style window is default
+style say_window is window
 style say_label is default
 style say_dialogue is default
 style say_thought is say_dialogue
@@ -128,6 +143,17 @@ style say_thought is say_dialogue
 style namebox is default
 style namebox_label is say_label
 
+style say_window:
+    xpos 300
+    ypos 750
+    xsize 1320
+    ysize 280
+    xalign 0.0
+    yalign 0.0
+    xfill False
+    yfill False
+    background None
+    padding (0, 0, 0, 0)
 
 style window:
     xalign 0.5
@@ -138,28 +164,32 @@ style window:
     background Image("gui/textbox.png", xalign=0.5, yalign=1.0)
 
 style namebox:
-    xpos gui.name_xpos
-    xanchor gui.name_xalign
-    xsize gui.namebox_width
-    ypos gui.name_ypos
-    ysize gui.namebox_height
-
-    background Frame("gui/namebox.png", gui.namebox_borders, tile=gui.namebox_tile, xalign=gui.name_xalign)
-    padding gui.namebox_borders.padding
+    xpos 72
+    ypos -55
+    xsize 268
+    ysize 92
+    background "gui/dialogue_namebox.png"
+    padding (16, 8, 16, 8)
 
 style say_label:
     properties gui.text_properties("name", accent=True)
-    xalign gui.name_xalign
+    xalign 0.0
     yalign 0.5
+    color "#d0d0d0"
 
 style say_dialogue:
     properties gui.text_properties("dialogue")
 
-    xpos gui.dialogue_xpos
-    xsize gui.dialogue_width
-    ypos gui.dialogue_ypos
+    xpos 72
+    xsize 900
+    ypos 90
 
     adjust_spacing False
+
+style say_hud_text is default:
+    font gui.interface_text_font
+    size 48
+    color "#d0d0d0"
 
 ## Tela de entrada #############################################################
 ##
@@ -209,7 +239,7 @@ screen choice(items):
 
     vbox:
         for i in items:
-            textbutton i.caption action i.action
+            textbutton i.caption action [Play("sound", "audio/sfx/hud_confirmar_escolha.mp3"), i.action]
 
 
 style choice_vbox is vbox
@@ -411,6 +441,8 @@ style main_menu_text:
 
 style main_menu_title:
     properties gui.text_properties("title")
+    font "fonts/SourceSerifPro-Regular.ttf"
+    italic True
     color "#000000"
 
 style main_menu_version:
@@ -431,6 +463,8 @@ style main_menu_version:
 screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
 
     style_prefix "game_menu"
+
+    on "show" action If(not main_menu, Play("sound", "audio/sfx/hud_abrir_menu.mp3"))
 
     if main_menu:
         add gui.main_menu_background
@@ -491,12 +525,11 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
     textbutton _("Voltar"):
         style "return_button"
 
-        action Return()
+        action If(main_menu, Return(), [Play("sound", "audio/sfx/hud_voltar_jogo.mp3"), Return()])
+
+    key "game_menu" action If(main_menu, ShowMenu("main_menu"), [Play("sound", "audio/sfx/hud_voltar_jogo.mp3"), Return()])
 
     label title
-
-    if main_menu:
-        key "game_menu" action ShowMenu("main_menu")
 
 
 style game_menu_outer_frame is empty
@@ -1188,10 +1221,10 @@ screen confirm(message, yes_action, no_action):
                 spacing 150
 
                 textbutton _("Sim") action yes_action
-                textbutton _("Não") action no_action
+                textbutton _("Não") action [Play("sound", "audio/sfx/hud_cancelar_acao.mp3"), no_action]
 
     ## Clique com o botão direito do mouse e escape a resposta "não".
-    key "game_menu" action no_action
+    key "game_menu" action [Play("sound", "audio/sfx/hud_cancelar_acao.mp3"), no_action]
 
 
 style confirm_frame is gui_frame
