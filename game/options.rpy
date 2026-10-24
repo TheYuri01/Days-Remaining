@@ -39,7 +39,7 @@ define gui.about = _p("""
 ## construída. Ele deve ser somente ASCII e não deve conter espaços, dois pontos
 ## ou ponto e vírgula.
 
-define build.name = "ProjetoVNvAlpha"
+define build.name = "Days Remaining"
 
 
 ## Sons e música ###############################################################
