@@ -1,1 +1,1 @@
-#rollback desligado, autosave, bloqueio de saves no New Game
+#define config.rollback_enabled = False

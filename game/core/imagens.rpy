@@ -1,5 +1,7 @@
 # Declaração dos cenários com arte.
 
+image scene_background = Solid("#000")
+
 transform background_in_frame:
     xysize (1115, 627)
     fit "contain"
@@ -24,5 +26,6 @@ image bg metro = "images/bg/metro_interior.png"
 image bg noite_estrelada = "images/bg/ceu_estrelado_referencia.png"
 image bg predio_comercial = "images/bg/predio_comercial.png"
 image bg rua_vazia = "images/bg/rua_vazia_referencia.png"
+image bg sala_espera = "images/bg/sala_de_espera.png"
 image bg mapa_amizade = "images/ui/mapa_amizade.png"
 #adicionar aqui os backgrounds que ainda faltam

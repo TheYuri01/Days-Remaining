@@ -37,7 +37,8 @@ label cap1_kusunoki:
 
     "Kusunoki também se lembra de uma promessa que os dois fizeram quando tinham 10 anos."
 
-    scene bg festival_verao at background_in_frame with dissolve
+    scene scene_background
+    show bg festival_verao at background_in_frame with dissolve
 
     "Em um festival escolar, próximo do fim do ano, ele e Himeno estavam sentados em um lugar mais reservado."
 
@@ -65,7 +66,8 @@ label cap1_kusunoki:
 # 2. A NOITE DO DINHEIRO
 label cap1_noite:
 
-    scene bg rua_vazia at background_in_frame with fade
+    scene scene_background
+    show bg rua_vazia at background_in_frame with fade
 
     $ ganhar(300000)
     $ set_dias("90")
@@ -77,7 +79,8 @@ label cap1_noite:
 
     nvl clear
 
-    scene bg mercado at background_in_frame with fade
+    scene scene_background
+    show bg mercado at background_in_frame with fade
     $ set_hora("PM 07:20")
 
     "Kusunoki vai até um mercado."
@@ -86,7 +89,8 @@ label cap1_noite:
 
     $ gastar(2800)
 
-    scene bg rua_vazia at background_in_frame with fade
+    scene scene_background
+    show bg rua_vazia at background_in_frame with fade
 
     "Caminhando de volta para o apartamento, ele se questiona sobre o porquê de estar bebendo."
 
@@ -103,7 +107,8 @@ label cap1_noite:
 # 3. MIYAGI CHEGA
 label cap1_miyagi:
 
-    scene bg apartamento at background_in_frame with fade
+    scene scene_background
+    show bg apartamento at background_in_frame with fade
     $ set_hora("AM 09:11")
 
     "No dia seguinte, Kusunoki acorda com a pior ressaca de sua vida ao ouvir alguém batendo na porta."
@@ -265,7 +270,8 @@ label cap1_lista:
 # 6. A LIGAÇÃO PARA AKIHIKO (primeira escolha)
 label cap1_ligacao:
 
-    scene bg frente_apartamento at background_in_frame with fade
+    scene scene_background
+    show bg frente_apartamento at background_in_frame with fade
     $ set_hora("PM 08:31")
 
     "Kusunoki sai do apartamento e desce até a entrada do prédio."
@@ -327,7 +333,8 @@ label cap1_jantar:
 
     play music "audio/music/see_you_tomorrow.mp3" fadein 2.0
 
-    scene bg apartamento at background_in_frame with fade
+    scene scene_background
+    show bg apartamento at background_in_frame with fade
     $ set_hora("PM 09:40")
 
     "Eles voltam ao apartamento. Kusunoki prepara algo para ambos comerem e, enquanto come, se afoga em sake barato."
@@ -465,12 +472,14 @@ label cap1_futuro:
 # 9. OS FOGOS DE ARTIFÍCIO
 label cap1_fogos:
 
-    scene bg noite_estrelada at background_in_frame with fade
+    scene scene_background
+    show bg noite_estrelada at background_in_frame with fade
     $ set_hora("PM 11:10")
 
     $ renpy.movie_cutscene("movies/fogos_artificio.mp4")
 
-    scene bg noite_estrelada at background_in_frame
+    scene scene_background
+    show bg noite_estrelada at background_in_frame
 
     "De repente, alguns fogos de artifício começam a brilhar no céu."
 
@@ -496,7 +505,8 @@ label cap1_capsula:
 
     play music "audio/music/lost_library.mp3" fadein 2.0
 
-    scene bg apartamento at background_in_frame with fade
+    scene scene_background
+    show bg apartamento at background_in_frame with fade
     $ set_hora("PM 02:00")
 
     "Em outro dia, Kusunoki decide escrever uma carta para alguém."
@@ -539,7 +549,8 @@ label cap1_capsula:
 
     stop music fadeout 2.0
 
-    scene bg escola at background_in_frame with fade
+    scene scene_background
+    show bg escola at background_in_frame with fade
     $ set_hora("PM 09:00")
 
     play ambiente "audio/sfx/amb_noite_capsula.mp3" fadein 2.0
@@ -556,7 +567,8 @@ label cap1_capsula:
 
     stop sound fadeout 1.5
 
-    scene bg capsula_do_tempo at background_in_frame with dissolve
+    scene scene_background
+    show bg capsula_do_tempo at background_in_frame with dissolve
 
     "Ao desenterrar e abrir a cápsula, ele vê as cartas de todos os antigos colegas de turma. Algumas estão mais conservadas que outras, mas todas são legíveis."
 
@@ -573,7 +585,8 @@ label cap1_capsula:
 
     "Além das cartas, havia uma foto de toda a turma daquele ano."
 
-    scene bg escola at background_in_frame with dissolve
+    scene scene_background
+    show bg escola at background_in_frame with dissolve
 
     "Kusunoki pega a foto, enterra a cápsula novamente e vai embora para pegar o último metrô da noite."
 
@@ -581,7 +594,8 @@ label cap1_capsula:
 # 11. O CAMINHO ATÉ O METRÔ
 label cap1_metro:
 
-    scene bg rua_vazia at background_in_frame with fade
+    scene scene_background
+    show bg rua_vazia at background_in_frame with fade
 
     play ambiente "audio/sfx/amb_noite_cidade.mp3" fadein 2.0
 
@@ -613,7 +627,8 @@ label cap1_metro:
 
     pause 3.0
 
-    scene bg metro at background_in_frame with fade
+    scene scene_background
+    show bg metro at background_in_frame with fade
     $ set_hora("PM 10:00")
 
     stop ambiente fadeout 1.5
@@ -654,7 +669,7 @@ label cap1_fim:
 
     $ renpy.movie_cutscene("movies/transicao_cap1.mp4")
 
-    scene black
+    scene scene_background
 
     "Fim da versão Beta. O Capítulo 2 está em desenvolvimento."
 

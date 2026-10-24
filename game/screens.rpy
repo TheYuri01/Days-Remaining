@@ -166,9 +166,9 @@ style window:
 style namebox:
     xpos 72
     ypos -55
-    xsize 268
     ysize 92
-    background "gui/dialogue_namebox.png"
+    xfill False
+    background Frame("gui/dialogue_namebox.png", gui.namebox_borders, tile=gui.namebox_tile)
     padding (16, 8, 16, 8)
 
 style say_label:
@@ -176,6 +176,7 @@ style say_label:
     xalign 0.0
     yalign 0.5
     color "#d0d0d0"
+    layout "nobreak"
 
 style say_dialogue:
     properties gui.text_properties("dialogue")
@@ -237,6 +238,24 @@ style input:
 screen choice(items):
     style_prefix "choice"
 
+    if _history_list:
+        $ choice_prompt = _history_list[-1]
+
+        add "gui/dialogue_frame.png"
+
+        if choice_prompt.who is not None:
+            window:
+                style "namebox"
+                xpos 372
+                ypos 695
+                text choice_prompt.who style "say_label"
+
+        text choice_prompt.what:
+            style "say_dialogue"
+            xpos 372
+            ypos 840
+            xsize 900
+
     vbox:
         for i in items:
             textbutton i.caption action [Play("sound", "audio/sfx/hud_confirmar_escolha.mp3"), i.action]
@@ -276,7 +295,6 @@ screen quick_menu():
             style_prefix "quick"
             style "quick_menu"
 
-            textbutton _("Voltar") action Rollback()
             textbutton _("Histórico") action ShowMenu('history')
             textbutton _("Pular") action Skip() alternate Skip(fast=True, confirm=True)
             textbutton _("Automotivo") action Preference("auto-forward", "toggle")
@@ -1081,10 +1099,6 @@ screen keyboard_help():
         text _("Alterna o salto de diálogo.")
 
     hbox:
-        label _("Página para cima")
-        text _("Volta ao diálogo anterior.")
-
-    hbox:
         label _("Página para baixo")
         text _("Rola para frente o diálogo posterior.")
 
@@ -1120,10 +1134,6 @@ screen mouse_help():
         text _("Acessa o menu do jogo.")
 
     hbox:
-        label _("Roda do mouse para cima\nClique em Rollback Side")
-        text _("Volta ao diálogo anterior.")
-
-    hbox:
         label _("Roda do mouse para baixo")
         text _("Rola para frente o diálogo posterior.")
 
@@ -1133,10 +1143,6 @@ screen gamepad_help():
     hbox:
         label _("Gatilho direito\nBotão A/inferior")
         text _("Avança o diálogo e ativa a interface.")
-
-    hbox:
-        label _("Gatilho esquerdo\nOmbro esquerdo")
-        text _("Volta ao diálogo anterior.")
 
     hbox:
         label _("Ombro direito")
@@ -1376,7 +1382,6 @@ screen nvl(dialogue, items=None):
                         text d.who:
                             id d.who_id
                             style "nvl_frame_name"
-                            xsize 268
                             yalign 0.0
 
                     text d.what:
@@ -1595,7 +1600,6 @@ screen quick_menu():
             style "quick_menu"
             style_prefix "quick"
 
-            textbutton _("Voltar") action Rollback()
             textbutton _("Pular") action Skip() alternate Skip(fast=True, confirm=True)
             textbutton _("Automotivo") action Preference("auto-forward", "toggle")
             textbutton _("Menu") action ShowMenu()

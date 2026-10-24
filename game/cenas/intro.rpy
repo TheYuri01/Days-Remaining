@@ -6,7 +6,8 @@ label intro:
 
     play ambiente "audio/sfx/amb_sala_aula.mp3" loop
 
-    scene bg sala_aula at background_in_frame with fade
+    scene scene_background
+    show bg sala_aula at background_in_frame with fade
 
     "Uma professora pergunta para a turma."
 
@@ -47,7 +48,8 @@ label intro:
 
     play music "audio/music/snow_valley.mp3" fadein 2.0
 
-    scene bg apartamento at background_in_frame with fade
+    scene scene_background
+    show bg apartamento at background_in_frame with fade
 
     "A vida de Kusunoki no presente não estava indo bem."
 
@@ -61,7 +63,8 @@ label intro:
 
     # 3. LIVRARIA
 
-    scene bg livraria at background_in_frame with fade
+    scene scene_background
+    show bg livraria at background_in_frame with fade
 
     "Kusunoki vai até uma livraria para vender suas coleções."
 
@@ -71,11 +74,13 @@ label intro:
 
     ve "Então vou levar alguns minutos para avaliar tudo."
 
-    scene bg ceu_bonito at background_in_frame with dissolve
+    scene scene_background
+    show bg ceu_bonito at background_in_frame with dissolve
 
     "Kusunoki sai da loja e espera do lado de fora, olhando para o céu."
 
-    scene bg livraria at background_in_frame with dissolve
+    scene scene_background
+    show bg livraria at background_in_frame with dissolve
 
     "O balconista termina a avaliação e entrega o dinheiro."
 
@@ -97,7 +102,8 @@ label intro:
 
     # 4. LOJA DE JOGOS
 
-    scene bg loja_jogos at background_in_frame with fade
+    scene scene_background
+    show bg loja_jogos at background_in_frame with fade
 
     "Kusunoki acha que aquilo é um golpe ou uma piada."
 
@@ -111,7 +117,8 @@ label intro:
 
     # 5. EMPRESA
 
-    scene bg predio_comercial at background_in_frame with fade
+    scene scene_background
+    show bg predio_comercial at background_in_frame with fade
 
     play ambiente "audio/sfx/amb_noite_cidade.mp3" loop
 
@@ -120,6 +127,9 @@ label intro:
     scene black with fade
 
     "Ele abre a porta e se depara com uma atendente."
+
+    scene scene_background
+    show bg sala_espera at background_in_frame with dissolve
 
     ae "Bem-vindo. Seu tempo, sua saúde ou sua expectativa de vida?"
 
@@ -131,7 +141,8 @@ label intro:
 
     "Kusunoki decide esperar do lado de fora do prédio."
 
-    scene bg banco_comercial at background_in_frame with dissolve
+    scene scene_background
+    show bg banco_comercial at background_in_frame with dissolve
 
     "Ele se senta em um banco e lembra da pergunta que a professora fez dez anos atrás."
 
@@ -156,7 +167,8 @@ label intro:
 
     stop ambiente
 
-    scene black with fade
+    scene scene_background
+    show bg sala_espera at background_in_frame with fade
 
     ae "Sr. Kusunoki, sua avaliação foi concluída."
 
