@@ -4,6 +4,8 @@
 ## descomentá-las. As linhas que começam com uma única marca '#' são códigos
 ## comentados, e você pode querer descomentá-las quando apropriado.
 
+# Aqui define o volume padrão do canal de música em 70% (0.7)
+define config.default_music_volume = 0.7
 
 ## Noções básicas ##############################################################
 

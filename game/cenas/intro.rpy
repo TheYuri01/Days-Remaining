@@ -3,6 +3,7 @@
 label intro:
 
     # 1. AULA
+    $ renpy.movie_cutscene("movies/cutscene_inicial.mp4")
 
     play ambiente "audio/sfx/amb_sala_aula.mp3" loop
 
