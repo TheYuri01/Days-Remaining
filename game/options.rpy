@@ -39,7 +39,7 @@ define gui.about = _p("""
 ## construída. Ele deve ser somente ASCII e não deve conter espaços, dois pontos
 ## ou ponto e vírgula.
 
-define build.name = "Days Remaining"
+define build.name = "Days-Remaining"
 
 
 ## Sons e música ###############################################################
@@ -163,6 +163,8 @@ define config.window_icon = "gui/window_icon.png"
 ## distribuição.
 
 init python:
+
+    build.directory_name = "Days-Remaining-Beta-1.0.0"
 
     ## As funções a seguir aceitam padrões de arquivos. Os padrões de arquivos
     ## não diferenciam maiúsculas de minúsculas e são comparados com o

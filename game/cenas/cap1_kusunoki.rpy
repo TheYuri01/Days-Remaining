@@ -163,11 +163,11 @@ label cap1_teste:
 
     "Miyagi começa a perguntar, anotando tudo em uma agenda."
 
-    call teste_psicologico
+    call teste_psicologico from _call_teste_psicologico
 
     "Miyagi devolve um papel com um texto, para ajudar Kusunoki a se conhecer melhor."
 
-    call mostrar_laudo
+    call mostrar_laudo from _call_mostrar_laudo
 
     m "Farei mais testes eventualmente."
 
