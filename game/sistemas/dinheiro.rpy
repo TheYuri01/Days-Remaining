@@ -1,19 +1,15 @@
-#funções para somar e gastar ¥
+# Sistema de dinheiro. Fonte única: store.dinheiro (core/variaveis.rpy).
 
 init python:
-    #variável global de dinheiro
-    dinheiro_atual = 0
-
     def ganhar(valor):
-        global dinheiro_atual
-        dinheiro_atual += valor
+        """Soma valor ao saldo atual."""
+        store.dinheiro = store.dinheiro + int(valor)
 
     def gastar(valor):
-        global dinheiro_atual
-        dinheiro_atual -= valor
-        if dinheiro_atual < 0:
-            dinheiro_atual = 0
+        """Subtrai valor do saldo, sem permitir negativo."""
+        novo = store.dinheiro - int(valor)
+        store.dinheiro = max(0, novo)
 
     def texto_dinheiro():
-        return f"¥ {dinheiro_atual:,}"
-
+        """Formata o saldo para o HUD: '¥ 300.000'."""
+        return "¥ {:,}".format(store.dinheiro).replace(",", ".")

@@ -1,8 +1,10 @@
-# Capítulo 1 - Kusunoki (Dias restantes: 11.051 → 90)
+# Capítulo 1 - Kusunoki (Dias restantes: 90 → 80)
 
-# 1. MEMÓRIAS
 label cap1_kusunoki:
 
+    call screen tela_capitulo(1, "Kusunoki")
+
+    # 1. MEMÓRIAS
     $ set_hora("PM 06:40")
     scene black with fade
 
@@ -63,14 +65,12 @@ label cap1_kusunoki:
     "Era apenas uma promessa entre duas crianças. Mas Kusunoki a manteve por 10 anos."
 
 
-# 2. A NOITE DO DINHEIRO
-label cap1_noite:
+    # 2. A NOITE DO DINHEIRO
+    label cap1_noite:
 
     scene scene_background
     show bg rua_vazia at background_in_frame with fade
 
-    $ ganhar(300000)
-    $ set_dias("90")
     $ set_hora("PM 06:40")
 
     "No começo da noite, Kusunoki sai do prédio com o dinheiro em mãos, dentro de um envelope."
@@ -104,8 +104,8 @@ label cap1_noite:
     "Kusunoki começa a beber ainda mais para esquecer que está bebendo."
 
 
-# 3. MIYAGI CHEGA
-label cap1_miyagi:
+    # 3. MIYAGI CHEGA
+    label cap1_miyagi:
 
     scene scene_background
     show bg apartamento at background_in_frame with fade
@@ -148,14 +148,14 @@ label cap1_miyagi:
     m "Miyagi."
 
 
-# 4. TESTE PSICOLÓGICO
-label cap1_teste:
+    # 4. TESTE PSICOLÓGICO
+    label cap1_teste:
 
     $ set_hora("AM 09:40")
 
     m "Talvez, para entender melhor como você pensa, você deva responder dez perguntas sobre si mesmo."
 
-    m "É um protocolo da empresa. Ajuda o indivíduo a se conhecer e a fazer escolhas melhores, baseadas em como ele e se comporta diante dos outros."
+    m "É um protocolo da empresa. Ajuda o indivíduo a se conhecer e a fazer escolhas melhores, baseadas em como ele se comporta diante dos outros."
 
     m "Não pense demais. Apenas responda com honestidade."
 
@@ -186,8 +186,8 @@ label cap1_teste:
     m "Meu papel como observadora é justamente ajudá-lo a fazer escolhas prudentes no pouco tempo que você possui."
 
 
-# 5. A LISTA DE DESEJOS E A DISCUSSÃO
-label cap1_lista:
+    # 5. A LISTA DE DESEJOS E A DISCUSSÃO
+    label cap1_lista:
 
     $ set_hora("AM 11:00")
 
@@ -267,8 +267,8 @@ label cap1_lista:
     "Ele sente um pouco de culpa, mas logo ignora."
 
 
-# 6. A LIGAÇÃO PARA AKIHIKO (primeira escolha)
-label cap1_ligacao:
+    # 6. A LIGAÇÃO PARA AKIHIKO (primeira escolha)
+    label cap1_ligacao:
 
     scene scene_background
     show bg frente_apartamento at background_in_frame with fade
@@ -328,8 +328,8 @@ label cap1_ligacao:
     "Ele envia a mensagem, perguntando se os dois poderiam se reencontrar novamente."
 
 
-# 7. O JANTAR E A CONVERSA HONESTA
-label cap1_jantar:
+    # 7. O JANTAR E A CONVERSA HONESTA
+    label cap1_jantar:
 
     play music "audio/music/see_you_tomorrow.mp3" fadein 2.0
 
@@ -392,8 +392,8 @@ label cap1_jantar:
     m "Espero que não ocorra."
 
 
-# 8. O FUTURO QUE ELE PERDEU (sem música, sem som)
-label cap1_futuro:
+    # 8. O FUTURO QUE ELE PERDEU (sem música, sem som)
+    label cap1_futuro:
 
     stop music
     stop sound
@@ -468,9 +468,8 @@ label cap1_futuro:
             k "Que futuro sombrio…"
 
 
-
-# 9. OS FOGOS DE ARTIFÍCIO
-label cap1_fogos:
+    # 9. OS FOGOS DE ARTIFÍCIO
+    label cap1_fogos:
 
     scene scene_background
     show bg noite_estrelada at background_in_frame with fade
@@ -500,8 +499,8 @@ label cap1_fogos:
     "Alguns dias se passam."
 
 
-# 10. A CARTA E A CÁPSULA DO TEMPO
-label cap1_capsula:
+    # 10. A CARTA E A CÁPSULA DO TEMPO
+    label cap1_capsula:
 
     play music "audio/music/lost_library.mp3" fadein 2.0
 
@@ -591,8 +590,8 @@ label cap1_capsula:
     "Kusunoki pega a foto, enterra a cápsula novamente e vai embora para pegar o último metrô da noite."
 
 
-# 11. O CAMINHO ATÉ O METRÔ
-label cap1_metro:
+    # 11. O CAMINHO ATÉ O METRÔ
+    label cap1_metro:
 
     scene scene_background
     show bg rua_vazia at background_in_frame with fade
@@ -609,7 +608,7 @@ label cap1_metro:
 
     nvl clear
 
-    "Ele isso com uma expressão amarga e levemente irritada."
+    "Ele fica em silêncio, com uma expressão amarga e levemente irritada."
 
     "Miyagi continua, com tom neutro e cirúrgico."
 
@@ -660,10 +659,13 @@ label cap1_metro:
     "Miyagi apenas observa Kusunoki de modo discreto, fingindo que ainda lê seu livro e que não percebeu sua tristeza, sem dizer uma única palavra."
 
 
-# 12. FIM DO CAPÍTULO 1
-label cap1_fim:
+    # 12. FIM DO CAPÍTULO 1
+    label cap1_fim:
 
     stop sound fadeout 2.0
+
+    # O GDD define que o Cap. I termina em 80 dias.
+    $ set_dias(80)
 
     scene black with fade
 
@@ -671,6 +673,6 @@ label cap1_fim:
 
     scene scene_background
 
-    "Fim da versão Beta. O Capítulo 2 está em desenvolvimento."
+    "Fim do Capítulo 1."
 
     return

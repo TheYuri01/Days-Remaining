@@ -1,4 +1,5 @@
-# Introdução do jogo: da aula até a avaliação da expectativa de vida.
+# Introdução: da aula até a avaliação da expectativa de vida.
+# Coerente com GDD 1, 4.1 e 4.2.
 
 label intro:
 
@@ -13,7 +14,6 @@ label intro:
     "Uma professora pergunta para a turma."
 
     p "Se a vida humana tivesse um valor monetário, quanto valeria?"
-
 
     "Uma aluna levanta a mão e responde que um assalariado ganha cerca de 100 a 300 milhões de ienes ao longo da vida."
 
@@ -42,11 +42,10 @@ label intro:
     p "Mas deve existir uma resposta certa."
 
     "Dez anos depois, quando Kusunoki completa 20 anos, ele descobriria que uma resposta certa realmente existia."
-    
+
     stop ambiente
 
     # 2. PRESENTE
-
     play music "audio/music/snow_valley.mp3" fadein 2.0
 
     scene scene_background
@@ -63,7 +62,6 @@ label intro:
     "Não são coisas aleatórias: são coleções que ele montou com cuidado ao longo dos anos, e que significavam muito para ele."
 
     # 3. LIVRARIA
-
     scene scene_background
     show bg livraria at background_in_frame with fade
 
@@ -102,7 +100,6 @@ label intro:
     ve "Não sei todos os detalhes. Parece que eles medem o valor do tempo de vida pelo quanto a sua vida será gratificante."
 
     # 4. LOJA DE JOGOS
-
     scene scene_background
     show bg loja_jogos at background_in_frame with fade
 
@@ -117,7 +114,6 @@ label intro:
     nvl clear
 
     # 5. EMPRESA
-
     scene scene_background
     show bg predio_comercial at background_in_frame with fade
 
@@ -184,7 +180,10 @@ label intro:
 
     "Silêncio total."
 
-    "Ele olha o documento de avaliação: Valor estimado: ¥ 300.000."
+    "Ele olha o documento de avaliação."
+
+    # TODO decisão: "valor estimado" ou "valor disponibilizado" (checklist GDD 5.3.2)
+    "Valor estimado: ¥ 300.000."
 
     "Se eu vivesse 80 anos, 300 mil ienes por ano seriam cerca de 24 milhões de ienes..."
 
@@ -212,4 +211,9 @@ label intro:
 
     ae "... Como você espera que sua vida tenha algum valor?"
 
+    # A venda: 300.000 ienes recebidos, 90 dias restantes (3 meses).
+    $ ganhar(300000)
+    $ set_dias(90)
+
     jump cap1_kusunoki
+    

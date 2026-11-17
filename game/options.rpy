@@ -147,7 +147,20 @@ default preferences.afm_time = 15
 ## Isso geralmente não deve ser alterado e, se for, deve ser sempre uma string
 ## literal, não uma expressão.
 
-define config.save_directory = "ProjetoVNvAlpha-1789087374"
+define config.save_directory = "DaysRemaining"
+
+
+## Rollback ####################################################################
+##
+## Desabilitado globalmente por enquanto. O GDD 3.4.2 exige rollback desabilitado
+## apenas no New Game e habilitado no New Game Plus.
+##
+## TODO: implementar a distinção New Game / New Game Plus.
+##
+## Nota: esta configuração também aparece em game/config/config_jogo.rpy.
+## Manter apenas em um dos dois arquivos para evitar define duplicado.
+
+# define config.rollback_enabled = False
 
 
 ## Ícone #######################################################################
