@@ -77,7 +77,3 @@ O contador de dias restantes é um elemento narrativo e de interface. Ele aparec
 2. Baixe este projeto do GitHub.
 3. No Ren'Py, escolha a opção de adicionar um projeto existente e selecione a pasta `days_remaining`.
 4. Clique em iniciar o projeto.
-
-> **Atenção:** os arquivos de imagem, música, som e vídeo **ainda não estão no repositório**. O jogo roda com placeholders (fundo preto, sem áudio). Para ver o jogo como planejado, coloque os assets nas pastas indicadas em `docs/ASSETS_NECESSARIOS.md`.
-
-## Estrutura do projeto
