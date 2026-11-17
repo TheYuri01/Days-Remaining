@@ -39,16 +39,13 @@ O valor monetário atribuído pela empresa à expectativa de vida é um mecanism
   - Dinheiro (ganhar, gastar, formatar como "¥ 300.000").
   - HUD com hora e dinheiro.
   - Tela de transição de capítulo.
-- **Documentação:**
-  - `docs/ASSETS_NECESSARIOS.md` — checklist de todos os assets de imagem, música, som e vídeo que a equipe precisa produzir/colocar nas pastas.
 
 ### O que falta para a Gold
 
 - **Capítulo III — Himeno** (60 → 40 dias) — cenas, escolhas e integração com os sistemas.
 - **Capítulo IV — Miyagi** (40 → ~30 dias) — cenas, escolhas, a entrada de texto livre sobre o maior medo (com leitura por palavras-chave em JSON, sem IA) e a escolha decisiva do festival de fogos.
 - **Dois finais** (`game/cenas/finais.rpy`) — "O sacrifício" e "A vida que continua", conforme o roteiro oficial.
-- **Assets** — cenários, músicas, sons, vídeos e fontes ainda não estão nas pastas; o jogo roda com placeholders. Ver `docs/ASSETS_NECESSARIOS.md`.
-- **New Game Plus** — o GDD 3.4.2 prevê liberação de rollback e salvamentos manuais no NG+; implementar depois.
+- **New Game Plus** — o GDD prevê liberação de rollback e salvamentos manuais no NG+; implementar caso de tempo.
 - **Testes finais** — lint, playthrough dos dois finais, revisão de continuidade de datas e idades, conferência de licenças de áudio.
 
 ## Sistemas implementados
