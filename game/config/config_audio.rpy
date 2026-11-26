@@ -1,5 +1,5 @@
 # Música do menu principal
-define config.main_menu_music = "audio/music/menu.mp3"
+define config.main_menu_music = "audio/music/OST_01 - MENU DO JOGO.MP3"
 
 #canais de música e efeitos, volume padrão
 #evita que um som interrompa outro

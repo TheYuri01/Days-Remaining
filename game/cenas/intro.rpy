@@ -4,8 +4,9 @@
 label intro:
 
     # 1. AULA
-    $ renpy.movie_cutscene("movies/cutscene_inicial.mp4")
+    $ renpy.movie_cutscene("movies/CUTSCENE INTRODUÇÃO.webm")
 
+    play music "audio/music/OST_02 - CAPÍTULO I - SALA DE AULA.MP3" fadein 2.0
     play ambiente "audio/sfx/amb_sala_aula.mp3" loop
 
     scene scene_background
@@ -46,7 +47,7 @@ label intro:
     stop ambiente
 
     # 2. PRESENTE
-    play music "audio/music/snow_valley.mp3" fadein 2.0
+    play music "audio/music/OST_03 - CAPÍTULO I - APÓS O PRÓLOGO.MP3" fadein 2.0
 
     scene scene_background
     show bg apartamento at background_in_frame with fade

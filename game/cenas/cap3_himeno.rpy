@@ -9,6 +9,8 @@ label cap3_himeno:
 
     call screen tela_capitulo(3, "Himeno")
 
+    play music "audio/music/OST_15 - CAPÍTULO III - HIMENO.MP3" fadein 2.0
+
     scene scene_background
     show bg apartamento at background_in_frame with fade
 
@@ -81,6 +83,8 @@ label cap3_himeno:
     k "É essa casa. Acho que ela nunca se mudou daqui."
 
     "Não parece haver ninguém em casa."
+
+    play music "audio/music/OST_16 - CAPÍTULO III - DO ENCONTRO NA ESCADARIA ATÉ A CENA DO MIRANTE.MP3" fadein 2.0
 
     scene scene_background
     show bg festival_templo at background_in_frame with fade
@@ -238,6 +242,8 @@ label cap3_himeno:
     $ set_hora("PM 06:00")
     $ passar_dias(1)
 
+    play music "audio/music/OST_17 - CAPÍTULO III - ENCONTRO COM HIMENO.MP3" fadein 2.0
+
     "19/11/2016 — domingo."
     "Kusunoki chega quinze minutos antes ao restaurante, um dos mais caros em que já entrou."
 
@@ -382,6 +388,8 @@ label cap3_himeno:
     scene scene_background
     show bg viaduto at background_in_frame with fade
 
+    play music "audio/music/OST_18 - CAPÍTULO III - CARTA DE HIMENO [CHUVA].MP3" fadein 2.0
+
     "Começa a chover. No caminho, em um viaduto, Kusunoki abre a carta de Himeno."
 
     "Para meu único amigo de infância:"
@@ -394,6 +402,8 @@ label cap3_himeno:
     "Mas, nesses dez anos, você ficou ainda mais perdido do que eu. Não adianta tentar me vingar."
     "Então vou simplesmente desaparecer. Talvez, enquanto lê esta carta, eu já não esteja mais aqui."
     "Adeus. Só espero que o que disse sobre restar pouco tempo de vida seja verdade."
+
+    play music "audio/music/OST_19 - CAPÍTULO III - VIADUTO E FINAL DO CAPÍTULO III.MP3" fadein 2.0
 
     k "E, na minha vida original, Himeno teria conseguido a vingança dela, não é?"
 
@@ -436,5 +446,7 @@ label cap3_himeno:
     $ dinheiro = 0
     stop music fadeout 2.0
     scene black with fade
+
+    $ renpy.movie_cutscene("movies/TRANSIÇÃO CAPÍTULO III.webm")
 
     return

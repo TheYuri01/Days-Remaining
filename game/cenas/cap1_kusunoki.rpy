@@ -5,6 +5,7 @@ label cap1_kusunoki:
     call screen tela_capitulo(1, "Kusunoki")
 
     # 1. MEMÓRIAS
+    play music "audio/music/OST_04 - CAPÍTULO I - MEMÓRIA COM HIMENO.MP3" fadein 2.0
     $ set_hora("PM 06:40")
     scene black with fade
 
@@ -116,7 +117,7 @@ label cap1_kusunoki:
 
     "No dia seguinte, Kusunoki acorda com a pior ressaca de sua vida ao ouvir alguém batendo na porta."
 
-    play music "audio/music/by_your_side.mp3" fadein 2.0
+    play music "audio/music/OST_05 - CAPÍTULO I - MIYAGI APARECE.MP3" fadein 2.0
 
     "Era a jovem que o atendeu ontem."
 
@@ -273,6 +274,8 @@ label cap1_kusunoki:
     # 6. A LIGAÇÃO PARA AKIHIKO (primeira escolha)
     label cap1_ligacao:
 
+    play music "audio/music/OST_06 - CAPÍTULO I - MENSAGEM PARA AKIHIKO.MP3" fadein 2.0
+
     scene scene_background
     show bg frente_apartamento at background_in_frame with fade
     $ set_hora("PM 08:31")
@@ -333,8 +336,6 @@ label cap1_kusunoki:
 
     # 7. O JANTAR E A CONVERSA HONESTA
     label cap1_jantar:
-
-    play music "audio/music/see_you_tomorrow.mp3" fadein 2.0
 
     scene scene_background
     show bg apartamento at background_in_frame with fade
@@ -478,7 +479,7 @@ label cap1_kusunoki:
     show bg noite_estrelada at background_in_frame with fade
     $ set_hora("PM 11:10")
 
-    $ renpy.movie_cutscene("movies/fogos_artificio.mp4")
+    $ renpy.movie_cutscene("movies/fogos_artificio.webm")
 
     scene scene_background
     show bg fogos_artificio at background_in_frame with fade
@@ -505,7 +506,7 @@ label cap1_kusunoki:
     # 10. A CARTA E A CÁPSULA DO TEMPO
     label cap1_capsula:
 
-    play music "audio/music/lost_library.mp3" fadein 2.0
+    play music "audio/music/OST_07 - CAPÍTULO I - CÁPSULA DO TEMPO.MP3" fadein 2.0
 
     scene scene_background
     show bg apartamento at background_in_frame with fade
@@ -596,6 +597,8 @@ label cap1_kusunoki:
     # 11. O CAMINHO ATÉ O METRÔ
     label cap1_metro:
 
+    play music "audio/music/OST_08 - CAPÍTULO I - METRÔ.MP3" fadein 2.0
+
     scene scene_background
     show bg cidade_noite at background_in_frame with fade
 
@@ -677,7 +680,7 @@ label cap1_kusunoki:
 
     scene black with fade
 
-    $ renpy.movie_cutscene("movies/transicao_cap1.mp4")
+    $ renpy.movie_cutscene("movies/TRANSIÇÃO CAPÍTULO I.webm")
 
     scene scene_background
 

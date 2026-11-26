@@ -424,6 +424,27 @@ style main_menu_navigation_button_text is navigation_button_text:
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#main-menu
 
+screen main_menu_item(label, japanese, button_action):
+
+    button:
+        xsize 660
+        ysize 112
+        background None
+        hover_background Frame("gui/main_menu_hover.png", 0, 0)
+        action button_action
+
+        vbox:
+            xalign 0.5
+            yalign 0.5
+            spacing 0
+
+            text label:
+                style "main_menu_item_label"
+
+            text "— [japanese] —":
+                style "main_menu_item_translation"
+
+
 screen main_menu():
 
     ## Isso garante que qualquer outra tela de menu seja substituída.
@@ -431,18 +452,193 @@ screen main_menu():
 
     add gui.main_menu_background
 
-    ## Esse quadro vazio escurece o menu principal.
-    frame:
-        style "main_menu_frame"
+    text "[config.name!t]":
+        style "main_menu_title"
+        size 64
+        xpos 135
+        ypos 145
 
-    ## A instrução de uso inclui outra tela dentro desta. O conteúdo real do
-    ## menu principal está na tela de navegação.
-    use navigation(main_menu_style=True)
+    fixed:
+        xpos 135
+        ypos 215
+        xsize 412
+        ysize 36
+
+        hbox:
+            xalign 0.5
+            yalign 0.5
+            spacing 14
+
+            add Solid("#888888") xsize 110 ysize 1 yalign 0.5
+
+            text "残り日数":
+                style "main_menu_japanese_title"
+
+            add Solid("#888888") xsize 110 ysize 1 yalign 0.5
+
+    vbox:
+        xpos 0
+        ypos 346
+        spacing 2
+
+        use main_menu_item(_("Novo Jogo"), "新しいゲーム", Start())
+        use main_menu_item(_("Continuar"), "続きから", Continue())
+        use main_menu_item(_("Personagem"), "キャラクター", ShowMenu("character_gallery"))
+        use main_menu_item(_("Opções"), "オプション", ShowMenu("preferences"))
+        use main_menu_item(_("Sair"), "出口", Quit(confirm=True))
+
+    text "Versão [config.version]":
+        style "main_menu_footer"
+        font "fonts/ShareTechMono-Regular.ttf"
+        size 20
+        xalign 0.97
+        yalign 0.975
+
+
+screen character_gallery():
+
+    tag menu
+    default selected_character = "kusunoki"
+
+    add gui.main_menu_background
+
+    text _("Personagens"):
+        style "main_menu_title"
+        size 56
+        xpos 135
+        ypos 110
+
+    text "キャラクター":
+        style "character_gallery_japanese_title"
+        xpos 218
+        ypos 175
+
+    frame:
+        xpos 100
+        ypos 270
+        xsize 1020
+        ysize 660
+        background Solid("#ffffffe8")
+        padding (32, 28)
+
+        hbox:
+            spacing 30
+            yalign 0.5
+
+            vbox:
+                spacing 8
+
+                button:
+                    xsize 360
+                    ysize 78
+                    background None
+                    hover_background Frame("gui/main_menu_hover.png", 0, 0)
+                    selected_background Frame("gui/main_menu_hover.png", 0, 0)
+                    selected selected_character == "kusunoki"
+                    action SetScreenVariable("selected_character", "kusunoki")
+                    vbox:
+                        xalign 0.5
+                        yalign 0.5
+                        text "Kusunoki":
+                            style "character_choice_label"
+                        text "楠木":
+                            style "character_choice_translation"
+
+                button:
+                    xsize 360
+                    ysize 78
+                    background None
+                    hover_background Frame("gui/main_menu_hover.png", 0, 0)
+                    selected_background Frame("gui/main_menu_hover.png", 0, 0)
+                    selected selected_character == "miyagi"
+                    action SetScreenVariable("selected_character", "miyagi")
+                    vbox:
+                        xalign 0.5
+                        yalign 0.5
+                        text "Miyagi":
+                            style "character_choice_label"
+                        text "宮城":
+                            style "character_choice_translation"
+
+                button:
+                    xsize 360
+                    ysize 78
+                    background None
+                    hover_background Frame("gui/main_menu_hover.png", 0, 0)
+                    selected_background Frame("gui/main_menu_hover.png", 0, 0)
+                    selected selected_character == "himeno"
+                    action SetScreenVariable("selected_character", "himeno")
+                    vbox:
+                        xalign 0.5
+                        yalign 0.5
+                        text "Himeno":
+                            style "character_choice_label"
+                        text "姫野":
+                            style "character_choice_translation"
+
+                button:
+                    xsize 360
+                    ysize 78
+                    background None
+                    hover_background Frame("gui/main_menu_hover.png", 0, 0)
+                    selected_background Frame("gui/main_menu_hover.png", 0, 0)
+                    selected selected_character == "akihiko"
+                    action SetScreenVariable("selected_character", "akihiko")
+                    vbox:
+                        xalign 0.5
+                        yalign 0.5
+                        text "Akihiko":
+                            style "character_choice_label"
+                        text "明彦":
+                            style "character_choice_translation"
+
+                textbutton "Voltar — 戻る":
+                    style "character_gallery_back_button"
+                    action ShowMenu("main_menu")
+
+            vbox:
+                xsize 520
+                yalign 0.5
+                spacing 14
+
+                if selected_character == "kusunoki":
+                    text "Kusunoki":
+                        style "character_profile_title"
+                    text "Protagonista, que vendeu sua expectativa de vida.":
+                        style "character_profile_text"
+                    text "自分の寿命を売った主人公。":
+                        style "character_profile_japanese"
+
+                elif selected_character == "miyagi":
+                    text "Miyagi":
+                        style "character_profile_title"
+                    text "Observadora que acompanha Kusunoki.":
+                        style "character_profile_text"
+                    text "楠木を見守る観察者。":
+                        style "character_profile_japanese"
+
+                elif selected_character == "himeno":
+                    text "Himeno":
+                        style "character_profile_title"
+                    text "Amiga de infância e antiga colega de Kusunoki.":
+                        style "character_profile_text"
+                    text "楠木の幼なじみで、かつての同級生。":
+                        style "character_profile_japanese"
+
+                else:
+                    text "Akihiko":
+                        style "character_profile_title"
+                    text "Amigo de Kusunoki desde o ensino médio.":
+                        style "character_profile_text"
+                    text "楠木の高校時代からの友人。":
+                        style "character_profile_japanese"
+
+    key "game_menu" action ShowMenu("main_menu")
 
 style main_menu_frame is empty
 style main_menu_heading is vbox
 style main_menu_text is gui_text
-style main_menu_title is main_menu_text
+style main_menu_title is gui_text
 style main_menu_version is main_menu_text
 
 style main_menu_heading:
@@ -466,6 +662,78 @@ style main_menu_title:
 style main_menu_version:
     properties gui.text_properties("version")
     color "#000000"
+
+style main_menu_footer is gui_text:
+    properties gui.text_properties("version")
+    color "#000000"
+
+style main_menu_japanese_title:
+    font "fonts/SourceHanSansLite.ttf"
+    size 24
+    color "#666666"
+    italic True
+    bold True
+
+style character_gallery_japanese_title is main_menu_japanese_title:
+    size 30
+    italic False
+    bold False
+
+style main_menu_item_label:
+    font "fonts/SourceSerifPro-Regular.ttf"
+    size 42
+    color "#303030"
+    hover_color "#ffffff"
+    insensitive_color "#8888887f"
+    xalign 0.5
+    textalign 0.5
+
+style main_menu_item_translation:
+    font "fonts/SourceHanSansLite.ttf"
+    size 24
+    color "#666666"
+    hover_color "#ffffff"
+    insensitive_color "#8888887f"
+    xalign 0.5
+    textalign 0.5
+
+style character_choice_label:
+    font "fonts/SourceSerifPro-Regular.ttf"
+    size 28
+    color "#303030"
+    hover_color "#ffffff"
+    xalign 0.5
+    textalign 0.5
+
+style character_choice_translation:
+    font "fonts/SourceHanSansLite.ttf"
+    size 22
+    color "#666666"
+    hover_color "#ffffff"
+    xalign 0.5
+    textalign 0.5
+
+style character_gallery_back_button is gui_button
+style character_gallery_back_button_text is gui_button_text:
+    font "fonts/SourceHanSansLite.ttf"
+    size 22
+    color "#303030"
+    hover_color "#b81a1a"
+
+style character_profile_title:
+    font "fonts/SourceSerifPro-Regular.ttf"
+    size 38
+    color "#303030"
+
+style character_profile_text:
+    font "fonts/SourceSerifPro-Regular.ttf"
+    size 25
+    color "#303030"
+
+style character_profile_japanese:
+    font "fonts/SourceHanSansLite.ttf"
+    size 24
+    color "#555555"
 
 
 ## Tela do menu do jogo ########################################################

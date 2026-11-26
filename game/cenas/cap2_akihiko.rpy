@@ -29,7 +29,7 @@ label cap2_akihiko:
     scene scene_background
     show bg apartamento at background_in_frame with fade
 
-    play music "audio/music/lost_library.mp3" fadein 2.0
+    play music "audio/music/OST_10 - CAPÍTULO II - LO-FI [OPÇÃO B].MP3" fadein 2.0
 
     "Kusunoki está deitado no chão do apartamento, olhando para o teto, com o fone de ouvido."
 
@@ -57,22 +57,22 @@ label cap2_akihiko:
 
         "Jazz":
             $ musica_escolhida = "jazz"
-            play music "audio/music/see_you_tomorrow.mp3" fadein 2.0
+            play music "audio/music/OST_09 - CAPÍTULO II - JAZZ [OPÇÃO A].MP3" fadein 2.0
             "Ah, sim. É melhor jazz, eu acho."
 
         "Lo-fi":
             $ musica_escolhida = "lofi"
-            play music "audio/music/lost_library.mp3" fadein 2.0
+            play music "audio/music/OST_10 - CAPÍTULO II - LO-FI [OPÇÃO B].MP3" fadein 2.0
             "Ah, sim. É melhor lo-fi, eu acho."
 
         "Piano":
             $ musica_escolhida = "piano"
-            play music "audio/music/piano_01.mp3" fadein 2.0
+            play music "audio/music/OST_11 - CAPÍTULO II - PIANO [OPÇÃO C].MP3" fadein 2.0
             "Ah, sim. É melhor piano, eu acho."
 
         "Rock":
             $ musica_escolhida = "rock"
-            play music "audio/music/where_we_used_to_play.mp3" fadein 2.0
+            play music "audio/music/OST_12 - CAPÍTULO II - ROCK [OPÇÃO D].MP3" fadein 2.0
             "Ah, sim. É melhor rock, eu acho."
 
     "Ele fica ali, ouvindo, sem pressa de se levantar."
@@ -258,7 +258,7 @@ label cap2_akihiko:
     show bg cafeteria at background_in_frame with fade
     $ set_hora("PM 03:00")
 
-    play music "audio/music/by_your_side.mp3" fadein 2.0
+    play music "audio/music/OST_13 - CAPÍTULO II - NA CAFETERIA [AKIHIKO].MP3" fadein 2.0
 
     "Kusunoki chega trinta minutos mais cedo."
 
@@ -297,8 +297,6 @@ label cap2_akihiko:
     "Talvez eu não me reencontre com Akihiko afinal. É melhor eu ir embora."
 
     nvl clear
-
-    play music "audio/music/see_you_tomorrow.mp3" fadein 2.0
 
     a "Dae, Kusunoki! Tudo certo? Há quanto tempo."
 
@@ -365,8 +363,6 @@ label cap2_akihiko:
     stop music
 
     play sound "audio/sfx/sfx_vidro_quebrando.mp3"
-    # TODO asset: confirmar se sfx_vidro_quebrando.mp3 existe; caso não,
-    # adicionar ao pacote de SFX.
 
     scene black with vpunch
 
@@ -392,6 +388,8 @@ label cap2_akihiko:
     # ------------------------------------------------------------------
 
     label cap2_retorno:
+
+    play music "audio/music/OST_14 - CAPÍTULO II - APÓS ENCONTRO COM AKIHIKO.MP3" fadein 2.0
 
     scene scene_background
     show bg caminho_casa at background_in_frame with fade
@@ -701,4 +699,8 @@ label cap2_akihiko:
 
     # Alguns dias passam antes do início do próximo capítulo.
     $ set_dias(60)
+
+    scene black with fade
+    $ renpy.movie_cutscene("movies/TRANSIÇÃO CAPÍTULO II.webm")
+
     jump cap3_himeno

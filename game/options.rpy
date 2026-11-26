@@ -25,7 +25,7 @@ define gui.show_name = True
 
 ## A versão do jogo.
 
-define config.version = "Beta 1.0.0"
+define config.version = "Gold 1.2"
 
 
 ## Texto que é colocado na tela "Sobre" do jogo. Coloque o texto entre aspas
