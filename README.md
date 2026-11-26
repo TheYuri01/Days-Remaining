@@ -4,13 +4,13 @@ Visual novel narrativa e psicológica feita em Ren'Py, como projeto da disciplin
 
 **Versão em desenvolvimento:** Gold
 **Prazo de entrega:** 27/11/2026
-**Estado atual:** Prólogo e Capítulo I implementados (com lógica); Capítulo II implementado em roteiro e apresentação visual (lógica em integração); Capítulos III e IV e finais em produção.
+**Estado atual:** Prólogo e Capítulo I implementados; Capítulo II com sistemas integrados; Capítulo III em implementação com o roteiro fornecido. O Capítulo IV foi removido do escopo. Os finais ainda estão pendentes.
 
 ## Sobre o jogo
 
 Kusunoki é um jovem de 20 anos que vende trinta anos de sua expectativa de vida em troca de dinheiro e passa a ter apenas três meses restantes. A partir dessa decisão, Miyagi, uma observadora vinculada à empresa que realizou a transação, passa a acompanhá-lo durante esse período.
 
-A narrativa é organizada em quatro capítulos, cada um centrado em uma relação importante para Kusunoki: sua própria história, Akihiko, Himeno e Miyagi. O jogo aborda a passagem do tempo, a necessidade de reconhecimento, a solidão, a responsabilidade pelas próprias escolhas e a possibilidade de construir vínculos mesmo quando o futuro parece limitado.
+A narrativa é organizada em três capítulos, centrados na história de Kusunoki e em suas relações com Akihiko e Himeno. O jogo aborda a passagem do tempo, a necessidade de reconhecimento, a solidão, a responsabilidade pelas próprias escolhas e a possibilidade de construir vínculos mesmo quando o futuro parece limitado.
 
 O valor monetário atribuído pela empresa à expectativa de vida é um mecanismo ficcional de avaliação social. Ele representa os critérios limitados e arbitrários da instituição, não uma medida objetiva do valor intrínseco de uma pessoa. Essa distinção é essencial para que a crítica do jogo não seja confundida com a visão de mundo da empresa.
 
@@ -30,7 +30,8 @@ O valor monetário atribuído pela empresa à expectativa de vida é um mecanism
 
 - **Prólogo** (`game/cenas/intro.rpy`) — da aula até a avaliação da expectativa de vida. Inclui a venda de 30 anos por ¥300.000 e o contador indo para 90 dias.
 - **Capítulo I — Kusunoki** (`game/cenas/cap1_kusunoki.rpy`) — memórias de infância, a noite do dinheiro, a chegada de Miyagi, o teste psicológico (10 perguntas), o laudo "Buscar o que não tem resposta", a lista de desejos, a ligação para Akihiko, o futuro que ele perdeu (com 3 opções de reação), os fogos, a cápsula do tempo e o metrô. Termina em 80 dias.
-- **Capítulo II — Akihiko** (`game/cenas/cap2_akihiko.rpy`) — roteiro e apresentação visual completos: abertura com escolha de 3 músicas, o teste de seleção de palavras (12 palavras), o laudo "Preso ao Pessimismo", o reencontro com Akihiko na cafeteria, a explosão do copo, a escolha de por que reencontrá-lo (3 opções) e a convergência. Termina em 60 dias.
+- **Capítulo II — Akihiko** (`game/cenas/cap2_akihiko.rpy`) — abertura com escolha entre quatro estilos musicais, teste com 12 palavras sorteadas de um conjunto de 20, laudo "Preso ao Pessimismo", reencontro com Akihiko, explosão do copo e escolha de por que reencontrá-lo. Termina em 60 dias.
+- **Capítulo III — Himeno** (`game/cenas/cap3_himeno.rpy`) — implementado até o trecho fornecido: reencontro, preparação para o jantar, conversa no restaurante e carta de Himeno.
 - **Sistemas implementados:**
   - Teste psicológico (10 perguntas, 3 alternativas, soma de pesos, laudo).
   - Seleção de palavras (Cap. II, 12 palavras por sessão, laudo "Preso ao Pessimismo").
@@ -42,27 +43,22 @@ O valor monetário atribuído pela empresa à expectativa de vida é um mecanism
 
 ### O que falta para a Gold
 
-- **Capítulo III — Himeno** (60 → 40 dias) — cenas, escolhas e integração com os sistemas.
-- **Capítulo IV — Miyagi** (40 → ~30 dias) — cenas, escolhas, a entrada de texto livre sobre o maior medo (com leitura por palavras-chave em JSON, sem IA) e a escolha decisiva do festival de fogos.
+- **Continuação do Capítulo III — Himeno** — concluir as cenas que ainda não foram fornecidas no roteiro.
 - **Dois finais** (`game/cenas/finais.rpy`) — "O sacrifício" e "A vida que continua", conforme o roteiro oficial.
 - **New Game Plus** — o GDD prevê liberação de rollback e salvamentos manuais no NG+; implementar caso de tempo.
-- **Testes finais** — lint, playthrough dos dois finais, revisão de continuidade de datas e idades, conferência de licenças de áudio.
+- **Testes finais** — lint, playthrough dos capítulos e finais, revisão de continuidade de datas e idades, conferência de licenças de áudio.
 
 ## Sistemas implementados
 
 ### Teste psicológico (Cap. I)
 
-Miyagi apresenta 10 perguntas com três respostas possíveis: **Sim**, **Não** e **Nenhum dos dois**. Cada alternativa tem uma tag e um peso. Ao final, o sistema soma os pesos e seleciona um dos laudos narrativos preparados. O laudo atual é **"Buscar o que não tem resposta"**.
+Miyagi apresenta 10 perguntas com três respostas possíveis: **Sim**, **Não** e **Nenhum dos dois**. As respostas são agrupadas em três perfis narrativos e comparadas pela proporção de pontos possíveis de cada perfil; respostas neutras não pontuam e empates seguem uma prioridade fixa. Assim, o resultado é determinístico e não depende de sorte.
 
 > **Importante:** o teste é um recurso ficcional de interação e reflexão. Não é um instrumento clínico e não produz diagnósticos reais.
 
 ### Seleção de palavras (Cap. II)
 
-Miyagi apresenta um conjunto de palavras para que o jogador selecione aquelas que melhor representam o estado atual de Kusunoki. Cada palavra tem uma tag e um peso; o conjunto selecionado determina o laudo. O laudo atual é **"Preso ao Pessimismo"**.
-
-### Entrada de texto livre (Cap. IV — em produção)
-
-No Capítulo IV, Miyagi pedirá que o jogador escreva o que mais aflige Kusunoki. O sistema **não usa Inteligência Artificial**: compara o texto com palavras-chave cadastradas em um arquivo JSON e seleciona uma resposta previamente escrita. Se mais de um termo for encontrado, aplica-se a prioridade por peso; se nenhum termo for reconhecido, aparece uma resposta genérica.
+Miyagi apresenta 12 palavras sorteadas de um conjunto de 20 para que o jogador selecione as que melhor representam o estado atual de Kusunoki. As escolhas são pontuadas; por enquanto, o único laudo disponível para esse teste é **"Preso ao Pessimismo"**.
 
 ### Contador de dias e dinheiro
 

@@ -675,4 +675,4 @@ label cap1_kusunoki:
 
     "Fim do Capítulo 1."
 
-    return
+    jump cap2_akihiko

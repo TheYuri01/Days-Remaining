@@ -1,8 +1,7 @@
 # Teste psicológico do Capítulo I (10 perguntas, 3 alternativas).
 # Estrutura de dados + label chamado por cap1_teste.
 
-# TODO decisão: pesos e tags definidos pela equipe.
-# Por enquanto, Sim=Não=1, Nenhum=0, e o laudo é único (o GDD só define um).
+# Cada resposta soma pontos a um dos três perfis; "Nenhum" não favorece perfil.
 define PERGUNTAS_TESTE = [
     {"id": 1,  "texto": "Você tende a se deixar levar pelas emoções?",
      "sim": ("emocao", 1), "nao": ("racional", 1), "nenhum": ("neutro", 0)},
@@ -26,11 +25,57 @@ define PERGUNTAS_TESTE = [
      "sim": ("otimista", 1), "nao": ("pessimista", 1), "nenhum": ("neutro", 0)},
 ]
 
-# TODO decisão: critérios para os demais laudos (o GDD não define).
-# Por enquanto, sempre retorna o único laudo definido no GDD.
 init python:
-    def escolher_laudo():
-        return "buscar_o_que_nao_tem_resposta"
+    PERFIS_TESTE = {
+        "buscar_o_que_nao_tem_resposta": {
+            "racional", "autonomo", "reservado", "introvertido", "confiante", "resignado"
+        },
+        "preso_ao_passado": {
+            "inseguro", "arrependido", "desconfiado", "autocritico", "pessimista"
+        },
+        "busca_de_reconhecimento": {
+            "emocao", "influenciavel", "social", "extrovertido", "seguro",
+            "mascarado", "autentico", "otimista"
+        },
+    }
+
+    def escolher_laudo(respostas):
+        pontuacoes = {perfil: 0 for perfil in PERFIS_TESTE}
+        pontuacoes_maximas = {
+            perfil: sum(
+                1
+                for pergunta in PERGUNTAS_TESTE
+                if any(
+                    pergunta[opcao][0] in tags and pergunta[opcao][1] > 0
+                    for opcao in ("sim", "nao")
+                )
+            )
+            for perfil, tags in PERFIS_TESTE.items()
+        }
+        respostas_por_id = {
+            resposta["id"]: resposta["resposta"]
+            for resposta in respostas
+        }
+
+        for pergunta in PERGUNTAS_TESTE:
+            resposta = respostas_por_id.get(pergunta["id"])
+            if resposta not in ("sim", "nao", "nenhum"):
+                continue
+
+            tag, peso = pergunta[resposta]
+            for perfil, tags in PERFIS_TESTE.items():
+                if tag in tags:
+                    pontuacoes[perfil] += peso
+
+        prioridade = [
+            "buscar_o_que_nao_tem_resposta",
+            "preso_ao_passado",
+            "busca_de_reconhecimento",
+        ]
+        return max(
+            prioridade,
+            key=lambda perfil: pontuacoes[perfil] / float(pontuacoes_maximas[perfil])
+        )
 
 
 label teste_psicologico:
@@ -38,11 +83,13 @@ label teste_psicologico:
     $ teste_sim = 0
     $ teste_nao = 0
     $ teste_nenhum = 0
+    $ respostas_teste = []
 
     python:
         for pergunta in PERGUNTAS_TESTE:
             # A tela retorna "sim", "nao" ou "nenhum".
             resposta = renpy.call_screen("tela_teste", pergunta=pergunta)
+            store.respostas_teste.append({"id": pergunta["id"], "resposta": resposta})
             if resposta == "sim":
                 store.teste_sim += 1
             elif resposta == "nao":
@@ -50,6 +97,6 @@ label teste_psicologico:
             else:
                 store.teste_nenhum += 1
 
-    $ perfil_teste = escolher_laudo()
+    $ perfil_teste = escolher_laudo(respostas_teste)
 
     return

@@ -2,6 +2,10 @@
 # dias_restantes é um inteiro (core/variaveis.rpy).
 
 init python:
+    def set_hora(valor):
+        """Define o horário exibido no HUD."""
+        store.hora_atual = str(valor)
+
     def set_dias(valor):
         """Define o contador de dias restantes. Aceita int ou str numérica."""
         store.dias_restantes = int(valor)

@@ -2,12 +2,6 @@
 # Foco: Amizade e reconhecimento
 # Baseado no roteiro oficial (seção 4.2 do GDD revisado).
 #
-# ATENÇÃO: este arquivo contém apenas roteiro e apresentação visual.
-# A lógica dos sistemas (seleção de palavras, laudo, tempo, dinheiro)
-# é responsabilidade do módulo de sistemas e NÃO está implementada aqui.
-# Os pontos de integração estão marcados com "# TODO sistema:".
-
-# TODO: mover estas definições para core/personagens.rpy
 define a = Character("Akihiko")
 define aten = Character("Atendente")
 
@@ -57,28 +51,29 @@ label cap2_akihiko:
 
     nvl clear
 
-    # --- ESCOLHA DE MÚSICA (3 OPÇÕES) ---
-    # Apenas ambientação sonora. Não altera o rumo da narrativa.
+    # Faixas provisórias; substituir por gravações correspondentes aos estilos.
 
     menu:
 
-        "Colocar a primeira faixa":
-            $ musica_escolhida = "faixa_1"
-            # TODO asset: substituir pela faixa real da Opção 1
-            play music "audio/music/snow_valley.mp3" fadein 2.0
-            "Ele aperta o play. Uma melodia lenta começa a tocar."
-
-        "Colocar a segunda faixa":
-            $ musica_escolhida = "faixa_2"
-            # TODO asset: substituir pela faixa real da Opção 2
-            play music "audio/music/by_your_side.mp3" fadein 2.0
-            "Ele aperta o play. Uma melodia diferente começa a tocar."
-
-        "Colocar a terceira faixa":
-            $ musica_escolhida = "faixa_3"
-            # TODO asset: substituir pela faixa real da Opção 3
+        "Jazz":
+            $ musica_escolhida = "jazz"
             play music "audio/music/see_you_tomorrow.mp3" fadein 2.0
-            "Ele aperta o play. Uma terceira melodia começa a tocar."
+            "Ah, sim. É melhor jazz, eu acho."
+
+        "Lo-fi":
+            $ musica_escolhida = "lofi"
+            play music "audio/music/lost_library.mp3" fadein 2.0
+            "Ah, sim. É melhor lo-fi, eu acho."
+
+        "Piano":
+            $ musica_escolhida = "piano"
+            play music "audio/music/piano_01.mp3" fadein 2.0
+            "Ah, sim. É melhor piano, eu acho."
+
+        "Rock":
+            $ musica_escolhida = "rock"
+            play music "audio/music/where_we_used_to_play.mp3" fadein 2.0
+            "Ah, sim. É melhor rock, eu acho."
 
     "Ele fica ali, ouvindo, sem pressa de se levantar."
 
@@ -120,6 +115,7 @@ label cap2_akihiko:
     nvl clear
 
     $ set_hora("AM 11:00")
+    $ set_dias(70)
 
     "Ele pega o celular para ver as horas."
 
@@ -166,38 +162,19 @@ label cap2_akihiko:
 
     scene black with fade
 
-    "O HUD escurece. Palavras começam a aparecer, uma após a outra."
+    "O HUD escurece. Doze palavras aparecem na tela."
 
     "Ele escolhe aquelas que melhor representam o que sente agora."
 
-    # TODO sistema: chamar a tela de seleção de palavras (tela_teste.rpy),
-    # com 12 palavras por sessão sorteadas de um pool maior.
-    # O GDD diz "12 palavras em 20 sessões" — confirmar a redação com o time.
-    # Exemplo:
-    # call selecao_palavras from _call_selecao_palavras_cap2
+    call selecao_palavras from _call_selecao_palavras_cap2
 
-    scene black
-
-    "O teste termina."
+    call mostrar_laudo_palavras from _call_mostrar_laudo_palavras_cap2
 
     m "O teste acabou. Pode abrir os olhos."
 
     scene scene_background
     show bg apartamento at background_in_frame with dissolve
     $ set_hora("AM 11:40")
-
-    # TODO sistema: exibir o laudo "Preso ao Pessimismo" via tela_laudo.rpy
-    # Texto do laudo (referência para o módulo de sistemas):
-    #
-    # "Preso ao Pessimismo"
-    # Você não é muito sensível à negatividade?
-    # Deve estar bastante deprimido neste momento e se sentindo uma verdadeira vítima.
-    # Além disso, você reluta em confrontar o passado. Não é o presente que deseja
-    # rejeitar, mas aquilo que já aconteceu: uma realidade que não pode ser desfeita.
-    # No seu caso, talvez seja melhor simplesmente aceitar o que aconteceu, sem
-    # enxergar os acontecimentos sob uma perspectiva totalmente positiva ou negativa.
-    #
-    # call mostrar_laudo_palavras from _call_mostrar_laudo_palavras_cap2
 
     "Miyagi devolve um papel com o resultado do teste."
 
@@ -241,7 +218,7 @@ label cap2_akihiko:
     scene scene_background
     show bg rua_vazia at background_in_frame with fade
     $ set_hora("PM 02:30")
-    $ set_dias(79)
+    $ set_dias(69)
 
     play ambiente "audio/sfx/amb_noite_cidade.mp3" fadein 2.0
 
@@ -720,51 +697,6 @@ label cap2_akihiko:
     nvl clear
 
 
-    # ------------------------------------------------------------------
-    # 10. TRANSIÇÃO PARA O CAPÍTULO 3
-    # ------------------------------------------------------------------
-
-    label cap2_transicao:
-
-    scene scene_background
-    show bg entardecer at background_in_frame with fade
-    $ set_hora("PM 06:00")
+    # Alguns dias passam antes do início do próximo capítulo.
     $ set_dias(60)
-
-    play music "audio/music/lost_library.mp3" fadein 2.0
-
-    "Algumas semanas se passam."
-
-    "O tempo continua a diminuir, silencioso e implacável."
-
-    "E, aos poucos, outro nome começa a ocupar os pensamentos de Kusunoki."
-
-    "O nome que ele não consegue pronunciar em voz alta."
-
-    k "Miyagi."
-
-    m "Sim?"
-
-    k "Ainda faltam sessenta dias."
-
-    m "Sim."
-
-    k "E eu ainda não fui ver Himeno."
-
-    "Miyagi fecha a agenda e olha para ele com atenção."
-
-    m "O senhor pretende ir?"
-
-    "Kusunoki não responde imediatamente. Ele olha para o horizonte, onde o sol começa a se pôr."
-
-    k "…eu acho que preciso."
-
-    nvl clear
-
-    stop music fadeout 2.0
-
-    scene black with fade
-
-    "Fim do Capítulo 2."
-
-    return
+    jump cap3_himeno

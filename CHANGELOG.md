@@ -8,6 +8,12 @@ de trabalho.
 
 ## [Não lançado] — Versão Gold em desenvolvimento
 
+### 26/11/2026
+
+- **Escopo:** removido o Capítulo IV; a história do projeto seguirá até o Capítulo III.
+- **Cap. II:** integrada a seleção de palavras e a exibição do laudo "Preso ao Pessimismo".
+- **Cap. III:** implementado o trecho de roteiro fornecido para Himeno.
+
 ### 16/11/2026
 
 - **Cap. II:** fechado o roteiro do capítulo em um arquivo único
@@ -234,9 +240,8 @@ de trabalho.
   para a Gold. A partir de 26/10/2026, o projeto entrou em modo de
   desenvolvimento da Gold.
 - **O que ainda falta para a Gold:**
-  - Cap. III (Himeno) e Cap. IV (Miyagi) implementados.
+  - Continuação do Cap. III (Himeno) implementada.
   - Dois finais implementados.
-  - Sistema de palavras-chave do Cap. IV (entrada de texto livre).
   - Assets definitivos (cenários, músicas, sons, vídeos, fontes) nas pastas.
   - New Game Plus (rollback e salvamentos manuais).
   - Lint e playthrough dos dois finais.

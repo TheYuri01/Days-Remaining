@@ -14,11 +14,12 @@ default teste_sim = 0
 default teste_nao = 0
 default teste_nenhum = 0
 default perfil_teste = None
+default respostas_teste = []
 
 # Seleção de palavras (Cap. II)
-# TODO sistema: implementação é do módulo de sistemas (fora da parte de roteiro)
 default perfil_palavras = None
+default pontuacao_palavras_teste = 0
 
 # Escolhas do Capítulo II
-default musica_escolhida = None   # "faixa_1", "faixa_2" ou "faixa_3"
+default musica_escolhida = None   # "jazz", "lofi", "piano" ou "rock"
 default akihiko_motivo = None     # "antes", "amigo" ou "importante"
