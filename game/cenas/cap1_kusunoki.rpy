@@ -40,9 +40,12 @@ label cap1_kusunoki:
     "Kusunoki também se lembra de uma promessa que os dois fizeram quando tinham 10 anos."
 
     scene scene_background
-    show bg festival_verao at background_in_frame with dissolve
+    show bg festival_lanternas at background_in_frame with fade
 
     "Em um festival escolar, próximo do fim do ano, ele e Himeno estavam sentados em um lugar mais reservado."
+
+    scene scene_background
+    show bg memoria_himeno at background_in_frame with fade
 
     "Himeno disse que, quando ambos tivessem 20 anos e se tornassem ricos, famosos ou reconhecidos, caso nenhum dos dois tivesse se casado até lá, eles deveriam se encontrar e se casar."
 
@@ -69,7 +72,7 @@ label cap1_kusunoki:
     label cap1_noite:
 
     scene scene_background
-    show bg rua_vazia at background_in_frame with fade
+    show bg cidade_noite at background_in_frame with fade
 
     $ set_hora("PM 06:40")
 
@@ -478,7 +481,7 @@ label cap1_kusunoki:
     $ renpy.movie_cutscene("movies/fogos_artificio.mp4")
 
     scene scene_background
-    show bg noite_estrelada at background_in_frame
+    show bg fogos_artificio at background_in_frame with fade
 
     "De repente, alguns fogos de artifício começam a brilhar no céu."
 
@@ -567,25 +570,25 @@ label cap1_kusunoki:
     stop sound fadeout 1.5
 
     scene scene_background
-    show bg capsula_do_tempo at background_in_frame with dissolve
+    show bg capsula_do_tempo at background_in_frame with fade
 
     "Ao desenterrar e abrir a cápsula, ele vê as cartas de todos os antigos colegas de turma. Algumas estão mais conservadas que outras, mas todas são legíveis."
 
     "Na cápsula havia também um mapa da sala com os nomes de todos os colegas daquele ano, com setas apontando para o melhor amigo de cada um, como uma teia de amizades da turma."
 
-    show bg mapa_amizade at truecenter with dissolve
+    show bg mapa_amizade at background_in_frame with fade
     $ renpy.pause(3.0, hard=True)
 
     "Ironicamente, o único nome isolado na folha é o de Kusunoki. Ninguém o apontou como amigo, nem o mencionou nas cartas."
 
-    hide bg mapa_amizade with dissolve
+    hide bg mapa_amizade with fade
 
     "Não há nenhuma carta com o nome de Himeno, e o nome dela também não aparece na teia de amizades. Se aparecesse, ela o teria colocado como amigo."
 
     "Além das cartas, havia uma foto de toda a turma daquele ano."
 
     scene scene_background
-    show bg escola at background_in_frame with dissolve
+    show bg escola at background_in_frame with fade
 
     "Kusunoki pega a foto, enterra a cápsula novamente e vai embora para pegar o último metrô da noite."
 
@@ -594,7 +597,7 @@ label cap1_kusunoki:
     label cap1_metro:
 
     scene scene_background
-    show bg rua_vazia at background_in_frame with fade
+    show bg cidade_noite at background_in_frame with fade
 
     play ambiente "audio/sfx/amb_noite_cidade.mp3" fadein 2.0
 
@@ -627,8 +630,13 @@ label cap1_kusunoki:
     pause 3.0
 
     scene scene_background
-    show bg metro at background_in_frame with fade
+    show bg plataforma_metro at background_in_frame with fade
     $ set_hora("PM 10:00")
+
+    "Os dois chegam à plataforma e aguardam o último metrô da noite."
+
+    scene scene_background
+    show bg metro at background_in_frame with fade
 
     stop ambiente fadeout 1.5
 

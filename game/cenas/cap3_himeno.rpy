@@ -41,7 +41,7 @@ label cap3_himeno:
     h "E se isso não acontecer… nada disso vai valer a pena. Nada."
 
     scene scene_background
-    show bg apartamento at background_in_frame with dissolve
+    show bg apartamento at background_in_frame with fade
 
     "Em casa, Kusunoki tira do bolso a carta que escreveu para si mesmo dez anos atrás, retirada da cápsula do tempo."
 
@@ -66,18 +66,36 @@ label cap3_himeno:
     k "Só mais uma vez quero falar com ela e, como agradecimento por tudo que fez por mim, quero dar a ela os meus ¥ 300.000."
 
     scene scene_background
-    show bg festival_verao at background_in_frame with fade
+    show bg rua_residencial at background_in_frame with fade
     $ set_hora("PM 04:00")
     $ passar_dias(1)
 
     "17/11/2016."
-    "Alguns dias se passam. Kusunoki e Miyagi estão diante da casa de Himeno."
+    "Alguns dias se passam."
+
+    scene scene_background
+    show bg casa_himeno at background_in_frame with fade
+
+    "Kusunoki e Miyagi estão diante da casa de Himeno."
 
     k "É essa casa. Acho que ela nunca se mudou daqui."
 
     "Não parece haver ninguém em casa."
 
-    "Os dois decidem passar o tempo em um festival próximo. Kusunoki não espera nada; só não quer voltar para casa tão cedo."
+    scene scene_background
+    show bg festival_templo at background_in_frame with fade
+
+    "Os dois decidem passar o tempo em um festival próximo."
+
+    scene scene_background
+    show bg festival_atual at background_in_frame with fade
+    "Kusunoki não espera nada; só não quer voltar para casa tão cedo."
+
+    scene scene_background
+    show bg barracas_festival at background_in_frame with fade
+
+    scene scene_background
+    show bg caminho_himeno at background_in_frame with fade
 
     "Então ele vê Himeno subindo as escadas por onde estava."
 
@@ -115,7 +133,7 @@ label cap3_himeno:
     m "Sim, é possível."
 
     scene scene_background
-    show bg apartamento at background_in_frame with dissolve
+    show bg apartamento at background_in_frame with fade
     $ set_hora("AM 10:00")
     $ passar_dias(1)
 
@@ -148,9 +166,12 @@ label cap3_himeno:
     m "Entendo."
 
     scene scene_background
-    show bg rua_vazia at background_in_frame with dissolve
+    show bg distrito_comercial at background_in_frame with fade
 
     "Eles vão ao centro da cidade comprar roupas novas, perfume e um relógio; Kusunoki também corta o cabelo."
+
+    scene scene_background
+    show bg rua_comercial at background_in_frame with fade
 
     m "Entendi. Vou interpretar como quiser. Para mim, parece até um elogio."
 
@@ -191,9 +212,17 @@ label cap3_himeno:
     m "Era brincadeira, não se preocupe."
 
     scene scene_background
-    show bg entardecer at background_in_frame with fade
+    show bg parque at background_in_frame with fade
 
-    "Os dois vão a um parque cheio de gente. No alto, há um mirante."
+    "Os dois vão a um parque cheio de gente."
+
+    scene scene_background
+    show bg caminho_parque at background_in_frame with fade
+
+    "No alto, há um mirante."
+
+    scene scene_background
+    show bg mirante at background_in_frame with fade
 
     k "A primeira vez que vim aqui, Himeno estava comigo."
 
@@ -205,8 +234,7 @@ label cap3_himeno:
     "Elas me olhavam como se eu estivesse insano… mas acho que não me importava."
 
     scene scene_background
-    # TODO asset: substituir por um interior de restaurante.
-    show bg sala_espera at background_in_frame with fade
+    show bg restaurante_encontro at background_in_frame with fade
     $ set_hora("PM 06:00")
     $ passar_dias(1)
 
@@ -327,7 +355,7 @@ label cap3_himeno:
     "Até a comida esfriou."
 
     scene scene_background
-    show bg sala_espera at background_in_frame with dissolve
+    show bg restaurante_encontro at background_in_frame with fade
 
     "Miyagi se senta no lugar de Himeno e começa a comer."
 
@@ -352,7 +380,7 @@ label cap3_himeno:
     k "Vou pagar a conta. Vamos embora…"
 
     scene scene_background
-    show bg rua_vazia at background_in_frame with fade
+    show bg viaduto at background_in_frame with fade
 
     "Começa a chover. No caminho, em um viaduto, Kusunoki abre a carta de Himeno."
 

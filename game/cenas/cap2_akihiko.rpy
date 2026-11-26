@@ -89,10 +89,13 @@ label cap2_akihiko:
     stop music fadeout 2.0
 
     scene scene_background
-    show bg apartamento at background_in_frame with dissolve
+    show bg apartamento at background_in_frame with fade
     $ set_hora("AM 10:30")
 
     "Em algum momento, ele se levanta e vai até a varanda."
+
+    scene scene_background
+    show bg ceu_varanda at background_in_frame with fade
 
     "O céu está claro, mas ele olha para ele como se estivesse nublado."
 
@@ -173,7 +176,7 @@ label cap2_akihiko:
     m "O teste acabou. Pode abrir os olhos."
 
     scene scene_background
-    show bg apartamento at background_in_frame with dissolve
+    show bg apartamento at background_in_frame with fade
     $ set_hora("AM 11:40")
 
     "Miyagi devolve um papel com o resultado do teste."
@@ -216,7 +219,7 @@ label cap2_akihiko:
     nvl clear
 
     scene scene_background
-    show bg rua_vazia at background_in_frame with fade
+    show bg centro_cidade at background_in_frame with fade
     $ set_hora("PM 02:30")
     $ set_dias(69)
 
@@ -252,8 +255,7 @@ label cap2_akihiko:
     label cap2_cafeteria:
 
     scene scene_background
-    show bg entardecer at background_in_frame with fade
-    # TODO asset: substituir por um bg de interior de cafeteria
+    show bg cafeteria at background_in_frame with fade
     $ set_hora("PM 03:00")
 
     play music "audio/music/by_your_side.mp3" fadein 2.0
@@ -392,7 +394,7 @@ label cap2_akihiko:
     label cap2_retorno:
 
     scene scene_background
-    show bg rua_vazia at background_in_frame with fade
+    show bg caminho_casa at background_in_frame with fade
     $ set_hora("PM 04:30")
 
     "Ele caminha rapidamente de volta para o apartamento."
@@ -585,7 +587,7 @@ label cap2_akihiko:
     label cap2_convergencia:
 
     scene scene_background
-    show bg rua_vazia at background_in_frame with dissolve
+    show bg rua_vazia at background_in_frame with fade
     $ set_hora("PM 05:00")
 
     m "Você disse que queria ter uma conversa despreocupada com ele. Mas, durante boa parte do encontro, parecia preocupado com a maneira como ele o enxergava."

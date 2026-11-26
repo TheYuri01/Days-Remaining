@@ -31,4 +31,6 @@ screen tela_palavras(palavras):
 
         textbutton "Concluir":
             xalign 0.5
+            xsize 420
+            text_xalign 0.5
             action Return(selecionadas)

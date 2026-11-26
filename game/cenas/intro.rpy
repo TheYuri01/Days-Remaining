@@ -74,12 +74,12 @@ label intro:
     ve "Então vou levar alguns minutos para avaliar tudo."
 
     scene scene_background
-    show bg ceu_bonito at background_in_frame with dissolve
+    show bg ceu_bonito at background_in_frame with fade
 
     "Kusunoki sai da loja e espera do lado de fora, olhando para o céu."
 
     scene scene_background
-    show bg livraria at background_in_frame with dissolve
+    show bg livraria at background_in_frame with fade
 
     "O balconista termina a avaliação e entrega o dinheiro."
 
@@ -126,7 +126,7 @@ label intro:
     "Ele abre a porta e se depara com uma atendente."
 
     scene scene_background
-    show bg sala_espera at background_in_frame with dissolve
+    show bg sala_espera at background_in_frame with fade
 
     ae "Bem-vindo. Seu tempo, sua saúde ou sua expectativa de vida?"
 
@@ -139,7 +139,7 @@ label intro:
     "Kusunoki decide esperar do lado de fora do prédio."
 
     scene scene_background
-    show bg banco_comercial at background_in_frame with dissolve
+    show bg banco_comercial at background_in_frame with fade
 
     "Ele se senta em um banco e lembra da pergunta que a professora fez dez anos atrás."
 
