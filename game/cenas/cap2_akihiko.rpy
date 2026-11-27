@@ -165,10 +165,6 @@ label cap2_akihiko:
 
     scene black with fade
 
-    "O HUD escurece. Doze palavras aparecem na tela."
-
-    "Ele escolhe aquelas que melhor representam o que sente agora."
-
     call selecao_palavras from _call_selecao_palavras_cap2
 
     call mostrar_laudo_palavras from _call_mostrar_laudo_palavras_cap2
