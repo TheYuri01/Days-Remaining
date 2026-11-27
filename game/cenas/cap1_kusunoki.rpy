@@ -684,6 +684,4 @@ label cap1_kusunoki:
 
     scene scene_background
 
-    "Fim do Capítulo 1."
-
     jump cap2_akihiko

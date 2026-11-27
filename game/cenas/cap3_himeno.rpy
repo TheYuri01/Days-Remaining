@@ -49,8 +49,6 @@ label cap3_himeno:
 
     "Ele decide lê-la."
 
-    "じゅうねんごのじぶんへ：これをやりとげるために、たよりにできるのはきみだけだ。おかねもちになって、ゆうめいになったか、じんせいでなにかいみのあることをしたことをねがっている。でも、たとえそうなっていなくても、ひめのにあってほしい。だって、ひめのがいなければ、ぼくにはきぼうがないから。"
-
     "Para mim daqui a dez anos:"
     "Você é a única pessoa com quem posso contar para fazer isso."
     "Espero que tenha se tornado rico e famoso ou feito algo significativo na vida."
