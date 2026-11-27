@@ -445,6 +445,15 @@ screen main_menu_item(label, japanese, button_action):
                 style "main_menu_item_translation"
 
 
+screen option_modal():
+
+    add "gui/overlay/confirm.png"
+
+    frame:
+        style "confirm_frame"
+        transclude
+
+
 screen main_menu():
 
     ## Isso garante que qualquer outra tela de menu seja substituída.
@@ -498,140 +507,144 @@ screen main_menu():
 screen character_gallery():
 
     tag menu
+    modal True
+    zorder 200
+
     default selected_character = "kusunoki"
 
     add gui.main_menu_background
 
-    text _("Personagens"):
-        style "main_menu_title"
-        size 56
-        xpos 135
-        ypos 110
+    use option_modal:
 
-    text "キャラクター":
-        style "character_gallery_japanese_title"
-        xpos 218
-        ypos 175
-
-    frame:
-        xpos 100
-        ypos 270
-        xsize 1020
-        ysize 660
-        background Solid("#ffffffe8")
-        padding (32, 28)
-
-        hbox:
-            spacing 30
-            yalign 0.5
+        vbox:
+            xsize 1300
+            spacing 24
 
             vbox:
-                spacing 8
+                xalign 0.5
+                spacing 4
 
-                button:
-                    xsize 360
-                    ysize 78
-                    background None
-                    hover_background Frame("gui/main_menu_hover.png", 0, 0)
-                    selected_background Frame("gui/main_menu_hover.png", 0, 0)
-                    selected selected_character == "kusunoki"
-                    action SetScreenVariable("selected_character", "kusunoki")
-                    vbox:
-                        xalign 0.5
-                        yalign 0.5
-                        text "Kusunoki":
-                            style "character_choice_label"
-                        text "楠木":
-                            style "character_choice_translation"
+                text _("Personagens"):
+                    style "character_profile_title"
+                    size 48
+                    xalign 0.5
 
-                button:
-                    xsize 360
-                    ysize 78
-                    background None
-                    hover_background Frame("gui/main_menu_hover.png", 0, 0)
-                    selected_background Frame("gui/main_menu_hover.png", 0, 0)
-                    selected selected_character == "miyagi"
-                    action SetScreenVariable("selected_character", "miyagi")
-                    vbox:
-                        xalign 0.5
-                        yalign 0.5
-                        text "Miyagi":
-                            style "character_choice_label"
-                        text "宮城":
-                            style "character_choice_translation"
+                text "キャラクター":
+                    style "character_gallery_japanese_title"
+                    xalign 0.5
 
-                button:
-                    xsize 360
-                    ysize 78
-                    background None
-                    hover_background Frame("gui/main_menu_hover.png", 0, 0)
-                    selected_background Frame("gui/main_menu_hover.png", 0, 0)
-                    selected selected_character == "himeno"
-                    action SetScreenVariable("selected_character", "himeno")
-                    vbox:
-                        xalign 0.5
-                        yalign 0.5
-                        text "Himeno":
-                            style "character_choice_label"
-                        text "姫野":
-                            style "character_choice_translation"
-
-                button:
-                    xsize 360
-                    ysize 78
-                    background None
-                    hover_background Frame("gui/main_menu_hover.png", 0, 0)
-                    selected_background Frame("gui/main_menu_hover.png", 0, 0)
-                    selected selected_character == "akihiko"
-                    action SetScreenVariable("selected_character", "akihiko")
-                    vbox:
-                        xalign 0.5
-                        yalign 0.5
-                        text "Akihiko":
-                            style "character_choice_label"
-                        text "明彦":
-                            style "character_choice_translation"
-
-                textbutton "Voltar — 戻る":
-                    style "character_gallery_back_button"
-                    action ShowMenu("main_menu")
-
-            vbox:
-                xsize 520
+            hbox:
+                spacing 30
                 yalign 0.5
-                spacing 14
 
-                if selected_character == "kusunoki":
-                    text "Kusunoki":
-                        style "character_profile_title"
-                    text "Protagonista, que vendeu sua expectativa de vida.":
-                        style "character_profile_text"
-                    text "自分の寿命を売った主人公。":
-                        style "character_profile_japanese"
+                vbox:
+                    spacing 8
 
-                elif selected_character == "miyagi":
-                    text "Miyagi":
-                        style "character_profile_title"
-                    text "Observadora que acompanha Kusunoki.":
-                        style "character_profile_text"
-                    text "楠木を見守る観察者。":
-                        style "character_profile_japanese"
+                    button:
+                        xsize 360
+                        ysize 78
+                        background None
+                        hover_background Frame("gui/main_menu_hover.png", 0, 0)
+                        selected_background Frame("gui/main_menu_hover.png", 0, 0)
+                        selected selected_character == "kusunoki"
+                        action SetScreenVariable("selected_character", "kusunoki")
+                        vbox:
+                            xalign 0.5
+                            yalign 0.5
+                            text "Kusunoki":
+                                style "character_choice_label"
+                            text "楠木":
+                                style "character_choice_translation"
 
-                elif selected_character == "himeno":
-                    text "Himeno":
-                        style "character_profile_title"
-                    text "Amiga de infância e antiga colega de Kusunoki.":
-                        style "character_profile_text"
-                    text "楠木の幼なじみで、かつての同級生。":
-                        style "character_profile_japanese"
+                    button:
+                        xsize 360
+                        ysize 78
+                        background None
+                        hover_background Frame("gui/main_menu_hover.png", 0, 0)
+                        selected_background Frame("gui/main_menu_hover.png", 0, 0)
+                        selected selected_character == "miyagi"
+                        action SetScreenVariable("selected_character", "miyagi")
+                        vbox:
+                            xalign 0.5
+                            yalign 0.5
+                            text "Miyagi":
+                                style "character_choice_label"
+                            text "宮城":
+                                style "character_choice_translation"
 
-                else:
-                    text "Akihiko":
-                        style "character_profile_title"
-                    text "Amigo de Kusunoki desde o ensino médio.":
-                        style "character_profile_text"
-                    text "楠木の高校時代からの友人。":
-                        style "character_profile_japanese"
+                    button:
+                        xsize 360
+                        ysize 78
+                        background None
+                        hover_background Frame("gui/main_menu_hover.png", 0, 0)
+                        selected_background Frame("gui/main_menu_hover.png", 0, 0)
+                        selected selected_character == "himeno"
+                        action SetScreenVariable("selected_character", "himeno")
+                        vbox:
+                            xalign 0.5
+                            yalign 0.5
+                            text "Himeno":
+                                style "character_choice_label"
+                            text "姫野":
+                                style "character_choice_translation"
+
+                    button:
+                        xsize 360
+                        ysize 78
+                        background None
+                        hover_background Frame("gui/main_menu_hover.png", 0, 0)
+                        selected_background Frame("gui/main_menu_hover.png", 0, 0)
+                        selected selected_character == "akihiko"
+                        action SetScreenVariable("selected_character", "akihiko")
+                        vbox:
+                            xalign 0.5
+                            yalign 0.5
+                            text "Akihiko":
+                                style "character_choice_label"
+                            text "明彦":
+                                style "character_choice_translation"
+
+                vbox:
+                    xsize 780
+                    yalign 0.5
+                    spacing 14
+
+                    if selected_character == "kusunoki":
+                        text "Kusunoki":
+                            style "character_profile_title"
+                        text "Protagonista, que vendeu sua expectativa de vida.":
+                            style "character_profile_text"
+                        text "自分の寿命を売った主人公。":
+                            style "character_profile_japanese"
+
+                    elif selected_character == "miyagi":
+                        text "Miyagi":
+                            style "character_profile_title"
+                        text "Observadora que acompanha Kusunoki.":
+                            style "character_profile_text"
+                        text "楠木を見守る観察者。":
+                            style "character_profile_japanese"
+
+                    elif selected_character == "himeno":
+                        text "Himeno":
+                            style "character_profile_title"
+                        text "Amiga de infância e antiga colega de Kusunoki.":
+                            style "character_profile_text"
+                        text "楠木の幼なじみで、かつての同級生。":
+                            style "character_profile_japanese"
+
+                    else:
+                        text "Akihiko":
+                            style "character_profile_title"
+                        text "Amigo de Kusunoki desde o ensino médio.":
+                            style "character_profile_text"
+                        text "楠木の高校時代からの友人。":
+                            style "character_profile_japanese"
+
+            textbutton "Voltar — 戻る":
+                style "character_gallery_back_button"
+                xalign 0.5
+                action ShowMenu("main_menu")
 
     key "game_menu" action ShowMenu("main_menu")
 
@@ -676,6 +689,7 @@ style main_menu_japanese_title:
 
 style character_gallery_japanese_title is main_menu_japanese_title:
     size 30
+    color "#aaaaaa"
     italic False
     bold False
 
@@ -700,7 +714,7 @@ style main_menu_item_translation:
 style character_choice_label:
     font "fonts/SourceSerifPro-Regular.ttf"
     size 28
-    color "#303030"
+    color "#e8e8e8"
     hover_color "#ffffff"
     xalign 0.5
     textalign 0.5
@@ -708,7 +722,7 @@ style character_choice_label:
 style character_choice_translation:
     font "fonts/SourceHanSansLite.ttf"
     size 22
-    color "#666666"
+    color "#aaaaaa"
     hover_color "#ffffff"
     xalign 0.5
     textalign 0.5
@@ -717,24 +731,23 @@ style character_gallery_back_button is gui_button
 style character_gallery_back_button_text is gui_button_text:
     font "fonts/SourceHanSansLite.ttf"
     size 22
-    color "#303030"
-    hover_color "#b81a1a"
+    color "#dddddd"
+    hover_color "#ffffff"
 
 style character_profile_title:
     font "fonts/SourceSerifPro-Regular.ttf"
     size 38
-    color "#303030"
+    color "#ffffff"
 
 style character_profile_text:
     font "fonts/SourceSerifPro-Regular.ttf"
     size 25
-    color "#303030"
+    color "#dddddd"
 
 style character_profile_japanese:
     font "fonts/SourceHanSansLite.ttf"
     size 24
-    color "#555555"
-
+    color "#aaaaaa"
 
 ## Tela do menu do jogo ########################################################
 ##
@@ -752,10 +765,14 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
 
     on "show" action If(not main_menu, Play("sound", "audio/sfx/hud_abrir_menu.mp3"))
 
+    modal True
+
     if main_menu:
         add gui.main_menu_background
     else:
         add gui.game_menu_background
+
+    add "gui/overlay/confirm.png"
 
     frame:
         style "game_menu_outer_frame"
@@ -818,7 +835,7 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
     label title
 
 
-style game_menu_outer_frame is empty
+style game_menu_outer_frame is confirm_frame
 style game_menu_navigation_frame is empty
 style game_menu_content_frame is empty
 style game_menu_viewport is gui_viewport
@@ -835,19 +852,17 @@ style game_menu_outer_frame:
     bottom_padding 45
     top_padding 180
 
-    background "gui/overlay/game_menu.png"
-
 style game_menu_navigation_frame:
-    xsize 420
+    xsize 380
     yfill True
 
 style game_menu_content_frame:
-    left_margin 60
-    right_margin 30
+    left_margin 40
+    right_margin 20
     top_margin 15
 
 style game_menu_viewport:
-    xsize 1380
+    xsize 1320
 
 style game_menu_vscrollbar:
     unscrollable gui.unscrollable
@@ -856,18 +871,25 @@ style game_menu_side:
     spacing 15
 
 style game_menu_label:
-    xpos 75
-    ysize 180
+    xpos 0
+    xsize 1920
+    ysize 140
 
 style game_menu_label_text:
-    size 75
-    color gui.accent_color
+    size 52
+    color "#ffffff"
+    xalign 0.5
+    textalign 0.5
     yalign 0.5
 
 style return_button:
-    xpos gui.navigation_xpos
+    xalign 0.5
     yalign 1.0
     yoffset -45
+
+style return_button_text:
+    color "#cccccc"
+    hover_color "#ffffff"
 
 
 ## Sobre a tela ################################################################
@@ -1893,13 +1915,9 @@ style main_menu_frame:
     variant "small"
     background "gui/phone/overlay/main_menu.png"
 
-style game_menu_outer_frame:
-    variant "small"
-    background "gui/phone/overlay/game_menu.png"
-
 style game_menu_navigation_frame:
     variant "small"
-    xsize 510
+    xsize 430
 
 style game_menu_content_frame:
     variant "small"
@@ -1907,7 +1925,7 @@ style game_menu_content_frame:
 
 style game_menu_viewport:
     variant "small"
-    xsize 1305
+    xsize 1100
 
 style pref_vbox:
     variant "small"

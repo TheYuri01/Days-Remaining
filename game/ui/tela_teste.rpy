@@ -4,39 +4,39 @@ screen tela_teste(pergunta):
 
     modal True
     zorder 200
+    style_prefix "confirm"
 
-    add Solid("#0d0d0d")
+    use option_modal:
 
-    vbox:
-        xalign 0.5
-        yalign 0.5
-        spacing 24
-        xsize 1400
-
-        text pergunta["texto"]:
+        vbox:
             xalign 0.5
-            textalign 0.5
+            spacing 24
             xsize 1400
-            size 40
-            color "#e0e0e0"
 
-        textbutton "Sim":
-            xalign 0.5
-            xsize 560
-            ysize 72
-            text_xalign 0.5
-            action Return("sim")
+            text pergunta["texto"]:
+                xalign 0.5
+                textalign 0.5
+                xsize 1400
+                size 40
+                color "#e0e0e0"
 
-        textbutton "Não":
-            xalign 0.5
-            xsize 560
-            ysize 72
-            text_xalign 0.5
-            action Return("nao")
+            textbutton "Sim":
+                xalign 0.5
+                xsize 560
+                ysize 72
+                text_xalign 0.5
+                action Return("sim")
 
-        textbutton "Nenhum dos dois":
-            xalign 0.5
-            xsize 560
-            ysize 72
-            text_xalign 0.5
-            action Return("nenhum")
+            textbutton "Não":
+                xalign 0.5
+                xsize 560
+                ysize 72
+                text_xalign 0.5
+                action Return("nao")
+
+            textbutton "Nenhum dos dois":
+                xalign 0.5
+                xsize 560
+                ysize 72
+                text_xalign 0.5
+                action Return("nenhum")

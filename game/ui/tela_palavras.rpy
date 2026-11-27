@@ -2,35 +2,35 @@ screen tela_palavras(palavras):
 
     modal True
     zorder 200
+    style_prefix "confirm"
 
     default selecionadas = []
 
-    add Solid("#0d0d0d")
+    use option_modal:
 
-    vbox:
-        xalign 0.5
-        yalign 0.5
-        spacing 32
-        xsize 1400
-
-        text "Escolha as palavras que melhor descrevem como você se sente agora.":
+        vbox:
             xalign 0.5
-            textalign 0.5
-            size 36
-            color "#e0e0e0"
+            spacing 32
+            xsize 1400
 
-        grid 4 3:
-            xalign 0.5
-            spacing 18
+            text "Escolha as palavras que melhor descrevem como você se sente agora.":
+                xalign 0.5
+                textalign 0.5
+                size 36
+                color "#e0e0e0"
 
-            for palavra in palavras:
-                textbutton palavra["texto"]:
-                    xsize 300
-                    action Function(alternar_palavra, selecionadas, palavra["id"])
-                    selected palavra["id"] in selecionadas
+            grid 4 3:
+                xalign 0.5
+                spacing 18
 
-        textbutton "Concluir":
-            xalign 0.5
-            xsize 420
-            text_xalign 0.5
-            action Return(selecionadas)
+                for palavra in palavras:
+                    textbutton palavra["texto"]:
+                        xsize 300
+                        action Function(alternar_palavra, selecionadas, palavra["id"])
+                        selected palavra["id"] in selecionadas
+
+            textbutton "Concluir":
+                xalign 0.5
+                xsize 420
+                text_xalign 0.5
+                action Return(selecionadas)

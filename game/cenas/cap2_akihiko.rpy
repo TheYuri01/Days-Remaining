@@ -123,8 +123,6 @@ label cap2_akihiko:
     "Ele pega o celular para ver as horas."
 
     play sound "audio/sfx/sfx_notificacao.mp3"
-    # TODO asset: confirmar se sfx_notificacao.mp3 existe; caso não, usar
-    # sfx_telefone_akihiko.mp3 como placeholder.
 
     "Uma notificação apareceu na tela."
 
